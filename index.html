@@ -13,6 +13,9 @@
     --theme-border: #f5bfd3;
     --ink: #3e1222;
     --ink-soft: #75334b;
+    --gold-light: #fff1b8;
+    --gold-mid: #e0b043;
+    --gold-dark: #9e6b13;
   }
 
   * {
@@ -29,11 +32,11 @@
     overflow-x: hidden;
   }
 
-  /* ورود جانبية واقعية داخل صفحة المستقبل */
+  /* شريطا الزهور الملونة الجانبية */
   .side-floral-strip {
     position: fixed;
     top: 0;
-    width: 34px;
+    width: 38px;
     height: 100vh;
     pointer-events: none;
     z-index: 20;
@@ -54,9 +57,9 @@
 
   /* ==================== 1. صفحة المرسل ==================== */
   #sender-view {
-    max-width: 720px;
+    max-width: 740px;
     margin: 0 auto;
-    padding: 26px 16px 80px;
+    padding: 26px 16px 85px;
     display: none;
   }
 
@@ -109,8 +112,14 @@
     gap: 10px;
   }
 
-  @media (max-width: 540px) {
-    .row-2 {
+  .row-3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .row-2, .row-3 {
       grid-template-columns: 1fr;
     }
   }
@@ -193,10 +202,17 @@
     cursor: pointer;
   }
 
-  .notes-3-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .notes-3-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-config-row {
+    background: #fff9fb;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    padding: 10px;
   }
 
   .photos-grid {
@@ -423,7 +439,7 @@
     white-space: nowrap;
   }
 
-  /* طبقة الورد الواقعي المنظم: تغطي الشاشة ثم تنزل للأسفل بسرعة وسلاسة */
+  /* طبقة الزهور الملونة المتنوعة */
   #floral-curtain {
     position: fixed;
     inset: 0;
@@ -434,9 +450,9 @@
   /* ==================== 4. محتوى المستقبل ==================== */
   #recipient-view {
     display: none;
-    max-width: 660px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 22px 44px 90px;
+    padding: 22px 48px 100px;
   }
 
   #recipient-view.active {
@@ -445,7 +461,7 @@
 
   @media (max-width: 600px) {
     #recipient-view {
-      padding: 18px 34px 80px;
+      padding: 18px 42px 85px;
     }
   }
 
@@ -455,7 +471,7 @@
     border: 2px solid var(--theme-border);
     border-radius: 18px;
     padding: 12px 16px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     box-shadow: 0 10px 24px rgba(62, 18, 34, 0.12);
   }
 
@@ -535,49 +551,125 @@
     overflow: hidden;
   }
 
-  /* الملاحظات الثلاث أسفل الكاسيت */
-  .top-notes-list {
+  /* إطار الملاحظات العشوائية المائلة مع الحفاظ على الترتيب 1 ثم 2 ثم 3 */
+  .scattered-notes-frame {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1.5px dashed var(--theme-accent);
+    border-radius: 22px;
+    padding: 20px 16px;
+    margin-bottom: 28px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 22px;
+    gap: 16px;
   }
 
-  .top-note-item {
+  .scattered-note-card {
     background: var(--theme-surface);
     border: 1.5px solid var(--theme-border);
-    border-right: 4px solid var(--theme-accent);
-    border-radius: 14px;
-    padding: 12px 15px;
+    border-radius: 15px;
+    padding: 13px 16px;
     font-size: 14.5px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
-    box-shadow: 0 6px 16px rgba(62, 18, 34, 0.08);
+    max-width: 78%;
+    box-shadow: 0 8px 20px rgba(62, 18, 34, 0.1);
+    transition: transform 0.25s ease;
   }
 
-  /* الصور وملاحظاتها */
+  @media (max-width: 560px) {
+    .scattered-note-card {
+      max-width: 90%;
+    }
+  }
+
+  .scattered-note-card.pos-right {
+    align-self: flex-start;
+  }
+
+  .scattered-note-card.pos-left {
+    align-self: flex-end;
+  }
+
+  .scattered-note-card.pos-center {
+    align-self: center;
+  }
+
+  /* الصور بإطار ذهبي منقش وتوزيع متفرق عشوائي */
   .recipient-photos {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin-bottom: 26px;
+    gap: 26px;
+    margin-bottom: 34px;
   }
 
-  .recipient-photo-card {
+  .gold-ornate-wrapper {
+    position: relative;
+    max-width: 84%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-mid) 45%, var(--gold-dark) 82%, var(--gold-light));
+    padding: 11px;
+    border-radius: 20px;
+    border: 2px solid #c9972c;
+    box-shadow:
+      0 14px 28px rgba(62, 18, 34, 0.18),
+      inset 0 0 0 2px rgba(255, 248, 214, 0.75);
+  }
+
+  /* نقوش ذهبية وزخارف في الزوايا */
+  .gold-ornate-wrapper::before,
+  .gold-ornate-wrapper::after {
+    content: "✦ ❖ ✦";
+    position: absolute;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #fff6cf;
+    text-shadow: 0 1px 2px rgba(92, 56, 4, 0.75);
+    pointer-events: none;
+  }
+
+  .gold-ornate-wrapper::before {
+    top: 2px;
+    right: 12px;
+  }
+
+  .gold-ornate-wrapper::after {
+    bottom: 2px;
+    left: 12px;
+  }
+
+  @media (max-width: 580px) {
+    .gold-ornate-wrapper {
+      max-width: 95%;
+    }
+  }
+
+  .gold-ornate-wrapper.p-right {
+    align-self: flex-start;
+  }
+
+  .gold-ornate-wrapper.p-left {
+    align-self: flex-end;
+  }
+
+  .gold-ornate-wrapper.p-center {
+    align-self: center;
+  }
+
+  .gold-inner-card {
     background: var(--theme-surface);
-    border: 1.5px solid var(--theme-border);
-    border-radius: 18px;
-    padding: 12px 12px 16px;
-    box-shadow: 0 10px 24px rgba(62, 18, 34, 0.1);
+    border: 1.5px solid #d4a438;
+    border-radius: 13px;
+    padding: 10px 10px 14px;
     text-align: center;
+    box-shadow: inset 0 0 10px rgba(158, 107, 19, 0.22);
   }
 
-  .recipient-photo-card img {
+  .gold-inner-card img {
     width: 100%;
-    max-height: 410px;
+    max-height: 390px;
     object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 10px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    border: 1px solid rgba(158, 107, 19, 0.35);
   }
 
   .recipient-photo-note {
@@ -586,39 +678,106 @@
     font-weight: 500;
   }
 
-  /* الظرف الصغير في الأسفل (اضغط هنا) وعند الضغط تظهر الرسالة */
-  .bottom-letter-trigger-wrap {
-    text-align: center;
-    margin-bottom: 18px;
+  /* ظرف الرسالة الكبيرة في الأسفل: "اضغط هنا" -> يفتح الظرف وتخرج الرسالة وتبقى مفتوحة */
+  .bottom-letter-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
   }
 
-  .mini-envelope-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--theme-accent);
-    color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 24px;
-    font-family: 'Tajawal', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
+  .big-letter-envelope {
+    position: relative;
+    width: 240px;
+    height: 152px;
     cursor: pointer;
-    box-shadow: 0 10px 22px rgba(62, 18, 34, 0.2);
+    margin-bottom: 14px;
+    transition: transform 0.25s ease;
+  }
+
+  .big-letter-envelope:hover {
+    transform: translateY(-3px);
+  }
+
+  .big-env-back {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--theme-accent);
+    border-radius: 6px 6px 16px 16px;
+    box-shadow: 0 12px 26px rgba(62, 18, 34, 0.2);
+    overflow: hidden;
+  }
+
+  .big-env-back::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 120px solid rgba(0, 0, 0, 0.15);
+    border-right: 120px solid rgba(0, 0, 0, 0.15);
+    border-top: 76px solid transparent;
+    border-bottom: 76px solid rgba(255, 255, 255, 0.16);
+    z-index: 2;
+  }
+
+  .big-env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-top: 86px solid var(--theme-accent);
+    filter: brightness(1.14);
+    transform-origin: top;
+    transition: transform 0.55s ease;
+    z-index: 4;
+  }
+
+  .big-letter-envelope.opened .big-env-flap {
+    transform: rotateX(180deg);
+  }
+
+  .big-env-cta {
+    position: relative;
+    z-index: 5;
+    margin: 58px auto 0;
+    width: fit-content;
+    background: var(--theme-surface);
+    color: var(--theme-accent);
+    border: 1.5px solid var(--theme-border);
+    border-radius: 999px;
+    padding: 5px 15px;
+    font-size: 13px;
+    font-weight: 700;
   }
 
   .revealed-letter-card {
     display: none;
+    width: 100%;
     background: var(--theme-surface);
     border: 2px solid var(--theme-border);
     border-radius: 22px;
     padding: 26px 22px;
-    box-shadow: 0 12px 28px rgba(62, 18, 34, 0.12);
+    box-shadow: 0 14px 30px rgba(62, 18, 34, 0.14);
+    animation: slideOutLetter 0.55s ease forwards;
   }
 
-  .revealed-letter-card.open {
+  .revealed-letter-card.opened {
     display: block;
+  }
+
+  @keyframes slideOutLetter {
+    from {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .revealed-parties {
@@ -668,9 +827,9 @@
 </head>
 <body>
 
-  <!-- ورود واقعية جانبية في واجهة المستقبل -->
-  <canvas class="side-floral-strip right" id="side-strip-right" width="34" height="900"></canvas>
-  <canvas class="side-floral-strip left" id="side-strip-left" width="34" height="900"></canvas>
+  <!-- شريطا الزهور الملونة الجانبية -->
+  <canvas class="side-floral-strip right" id="side-strip-right" width="38" height="900"></canvas>
+  <canvas class="side-floral-strip left" id="side-strip-left" width="38" height="900"></canvas>
 
   <button class="back-edit-btn" id="back-edit-btn" onclick="switchToSender()">✏️ صفحة المرسل</button>
 
@@ -716,19 +875,15 @@
         </div>
       </div>
 
-      <!-- 3. الملاحظات الأولى / الثانية / الثالثة -->
+      <!-- 3. الملاحظات الأولى / الثانية / الثالثة + تحكم المرسل بالمكان والميل -->
       <div class="box-item">
-        <label class="box-label">3. الملاحظات (الأولى - الثانية - الثالثة)</label>
-        <div class="notes-3-grid">
-          <input type="text" id="s-note-1" placeholder="الملاحظة الأولى...">
-          <input type="text" id="s-note-2" placeholder="الملاحظة الثانية...">
-          <input type="text" id="s-note-3" placeholder="الملاحظة الثالثة...">
-        </div>
+        <label class="box-label">3. الملاحظات (1 ثم 2 ثم 3) — حدّد موضع كل ملاحظة وميلها</label>
+        <div class="notes-3-stack" id="s-notes-stack"></div>
       </div>
 
       <!-- 4. الصور وملاحظة أسفل كل صورة -->
       <div class="box-item">
-        <label class="box-label">4. الصور (5 صور + ملاحظة أسفل كل صورة)</label>
+        <label class="box-label">4. الصور (5 صور بإطار ذهبي منقش + ملاحظة أسفل كل صورة)</label>
         <div class="photos-grid" id="s-photos-grid"></div>
       </div>
 
@@ -784,14 +939,14 @@
 
   <!-- ==================== 3. الظرف بعد الباسورد ==================== -->
   <section id="envelope-screen">
-    <div class="envelope-unit" id="envelope-unit" onclick="openEnvelopeAndReleaseRoses()">
+    <div class="envelope-unit" id="envelope-unit" onclick="openEnvelopeAndReleaseFlowers()">
       <div class="envelope-lid"></div>
       <div class="envelope-badge">اضغط لفتح الظرف</div>
       <div class="envelope-shell"></div>
     </div>
   </section>
 
-  <!-- طبقة الورد الواقعي المنظم -->
+  <!-- طبقة الزهور الملونة المتنوعة -->
   <canvas id="floral-curtain"></canvas>
 
   <!-- مشغل الصوت المخفي -->
@@ -811,26 +966,42 @@
       </div>
     </section>
 
-    <!-- الملاحظات الأولى والثانية والثالثة -->
-    <section class="top-notes-list" id="top-notes-list"></section>
+    <!-- الملاحظات الأولى والثانية والثالثة داخل إطار بتوزيع عشوائي مائل -->
+    <section class="scattered-notes-frame" id="top-notes-list"></section>
 
-    <!-- الصور وملاحظة أسفل كل صورة -->
+    <!-- الصور بإطار ذهبي منقش وتوزيع عشوائي متفرق -->
     <section class="recipient-photos" id="recipient-photos"></section>
 
-    <!-- ظرف صغير في الأسفل: اضغط هنا -> يظهر الرسالة -->
-    <div class="bottom-letter-trigger-wrap">
-      <button class="mini-envelope-btn" onclick="revealFinalLetter()">✉️ اضغط هنا</button>
-    </div>
+    <!-- ظرف الرسالة الكبيرة في الأسفل: "اضغط هنا" -> تنفتح وتخرج الرسالة وتبقى مفتوحة -->
+    <div class="bottom-letter-zone">
+      <div class="big-letter-envelope" id="big-letter-envelope" onclick="openBigLetterEnvelope()">
+        <div class="big-env-flap"></div>
+        <div class="big-letter-envelope-inner"></div>
+        <div class="big-env-back">
+          <div class="big-env-cta">✉️ اضغط هنا</div>
+        </div>
+      </div>
 
-    <section class="revealed-letter-card" id="revealed-letter-card">
-      <div class="revealed-parties" id="revealed-parties"></div>
-      <div class="revealed-body" id="revealed-body"></div>
-      <div class="revealed-signoff" id="revealed-signoff"></div>
-    </section>
+      <section class="revealed-letter-card" id="revealed-letter-card">
+        <div class="revealed-parties" id="revealed-parties"></div>
+        <div class="revealed-body" id="revealed-body"></div>
+        <div class="revealed-signoff" id="revealed-signoff"></div>
+      </section>
+    </div>
   </main>
 
 <script>
-  const DRAFT_STORAGE = "gift_custom_studio_v6";
+  const DRAFT_STORAGE = "gift_custom_studio_v7";
+
+  const FLOWER_PALETTE = [
+    { petal: "#ff5c8a", center: "#ffe066", leaf: "#4caf50" },
+    { petal: "#ffd166", center: "#e07a5f", leaf: "#388e3c" },
+    { petal: "#4ea8de", center: "#fff3b0", leaf: "#2e7d32" },
+    { petal: "#9b5de5", center: "#ffbe0b", leaf: "#43a047" },
+    { petal: "#52b788", center: "#fff1d0", leaf: "#1b4332" },
+    { petal: "#ff7b54", center: "#fff8d6", leaf: "#40916c" },
+    { petal: "#f15bb5", center: "#fee440", leaf: "#55a630" }
+  ];
 
   let model = {
     bgColor: "#ffe6ef",
@@ -838,7 +1009,11 @@
     password: "",
     from: "",
     to: "",
-    notes: ["", "", ""],
+    noteConfigs: [
+      { text: "", pos: "right", tilt: "tilt-right" },
+      { text: "", pos: "left", tilt: "tilt-left" },
+      { text: "", pos: "right", tilt: "tilt-left" }
+    ],
     photos: [
       { img: "", note: "" },
       { img: "", note: "" },
@@ -855,6 +1030,7 @@
 
   let songActive = false;
   let audioNode = null;
+  let bigLetterOpened = false;
 
   function applyColorPair(bgHex, accentHex) {
     model.bgColor = bgHex || "#ffe6ef";
@@ -875,6 +1051,35 @@
       .replace(/"/g, "&quot;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+  }
+
+  function renderNoteInputs() {
+    const stack = document.getElementById("s-notes-stack");
+    stack.innerHTML = "";
+    const labels = ["الملاحظة الأولى", "الملاحظة الثانية", "الملاحظة الثالثة"];
+
+    for (let i = 0; i < 3; i++) {
+      const cfg = model.noteConfigs[i] || { text: "", pos: "random", tilt: "random" };
+      const row = document.createElement("div");
+      row.className = "note-config-row";
+      row.innerHTML = `
+        <div class="row-3">
+          <input type="text" id="s-note-txt-${i}" value="${escHtmlAttr(cfg.text)}" placeholder="${labels[i]}...">
+          <select id="s-note-pos-${i}">
+            <option value="right" ${cfg.pos === "right" ? "selected" : ""}>يمين</option>
+            <option value="left" ${cfg.pos === "left" ? "selected" : ""}>يسار</option>
+            <option value="center" ${cfg.pos === "center" ? "selected" : ""}>وسط</option>
+            <option value="random" ${cfg.pos === "random" ? "selected" : ""}>عشوائي</option>
+          </select>
+          <select id="s-note-tilt-${i}">
+            <option value="tilt-right" ${cfg.tilt === "tilt-right" ? "selected" : ""}>مائل لليمين</option>
+            <option value="tilt-left" ${cfg.tilt === "tilt-left" ? "selected" : ""}>مائل لليسار</option>
+            <option value="random" ${cfg.tilt === "random" ? "selected" : ""}>ميل عشوائي</option>
+          </select>
+        </div>
+      `;
+      stack.appendChild(row);
+    }
   }
 
   function renderPhotoInputs() {
@@ -1019,6 +1224,14 @@
       return;
     }
 
+    for (let i = 0; i < 3; i++) {
+      model.noteConfigs[i] = {
+        text: (document.getElementById(`s-note-txt-${i}`)?.value || "").trim(),
+        pos: document.getElementById(`s-note-pos-${i}`)?.value || "random",
+        tilt: document.getElementById(`s-note-tilt-${i}`)?.value || "random"
+      };
+    }
+
     for (let i = 0; i < 5; i++) {
       const inp = document.getElementById(`prev-note-${i}`);
       if (inp) model.photos[i].note = inp.value.trim();
@@ -1027,11 +1240,6 @@
     model.password = pass;
     model.from = document.getElementById("s-from").value.trim();
     model.to = document.getElementById("s-to").value.trim();
-    model.notes = [
-      document.getElementById("s-note-1").value.trim(),
-      document.getElementById("s-note-2").value.trim(),
-      document.getElementById("s-note-3").value.trim()
-    ];
     model.message = document.getElementById("s-msg").value;
     model.lang = document.getElementById("s-lang").value;
     model.greeting = document.getElementById("s-greeting").value.trim();
@@ -1081,14 +1289,12 @@
     document.getElementById("s-pass").value = model.password || "";
     document.getElementById("s-from").value = model.from || "";
     document.getElementById("s-to").value = model.to || "";
-    document.getElementById("s-note-1").value = model.notes?.[0] || "";
-    document.getElementById("s-note-2").value = model.notes?.[1] || "";
-    document.getElementById("s-note-3").value = model.notes?.[2] || "";
     document.getElementById("s-msg").value = model.message || "";
     document.getElementById("s-lang").value = model.lang || "auto";
     document.getElementById("s-greeting").value = model.greeting || "";
     document.getElementById("s-song-title").value = model.songTitle || "";
     document.getElementById("s-song-url").value = model.songUrl || "";
+    renderNoteInputs();
     renderPhotoInputs();
   }
 
@@ -1109,38 +1315,44 @@
     if (e.key === "Enter") verifyPassword();
   });
 
-  function drawRealisticRose(ctx, x, y, radius, rot, petalColor, coreColor) {
+  /* رسم زهرة ملونة بتلاتها ومركزها وأوراقها */
+  function drawColorfulFlower(ctx, x, y, radius, rot, paletteObj) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
 
-    const layers = [
-      { count: 7, dist: radius * 0.62, r: radius * 0.48, alpha: 0.92 },
-      { count: 5, dist: radius * 0.34, r: radius * 0.38, alpha: 0.96 }
-    ];
-
-    for (const layer of layers) {
-      for (let i = 0; i < layer.count; i++) {
-        const a = (i * Math.PI * 2) / layer.count;
-        const px = Math.cos(a) * layer.dist;
-        const py = Math.sin(a) * layer.dist;
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(a + Math.PI / 2);
-        ctx.globalAlpha = layer.alpha;
-        ctx.fillStyle = petalColor;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, layer.r, layer.r * 0.72, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(0,0,0,0.08)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-      }
+    // ورقتان خضراء في الخلف
+    ctx.fillStyle = paletteObj.leaf;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.rotate(side * 0.75);
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.72, radius * 0.28, radius * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = coreColor;
+    // بتلات الزهرة
+    const petalCount = 6;
+    for (let i = 0; i < petalCount; i++) {
+      const a = (i * Math.PI * 2) / petalCount;
+      const px = Math.cos(a) * radius * 0.55;
+      const py = Math.sin(a) * radius * 0.55;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(a + Math.PI / 2);
+      ctx.fillStyle = paletteObj.petal;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 0.44, radius * 0.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,0.12)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // مركز الزهرة
+    ctx.fillStyle = paletteObj.center;
     ctx.beginPath();
     ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
     ctx.fill();
@@ -1150,15 +1362,18 @@
 
   function drawSideFloralStrips() {
     const h = window.innerHeight || 900;
-    ["side-strip-right", "side-strip-left"].forEach((id) => {
+    ["side-strip-right", "side-strip-left"].forEach((id, sideIdx) => {
       const c = document.getElementById(id);
       if (!c) return;
       c.height = h;
       const ctx = c.getContext("2d");
       ctx.clearRect(0, 0, c.width, c.height);
-      const step = 76;
-      for (let y = 38; y < c.height; y += step) {
-        drawRealisticRose(ctx, c.width / 2, y, 13, (y / 50), model.accentColor, "#6e1536");
+      const step = 78;
+      let idx = sideIdx * 2;
+      for (let y = 40; y < c.height; y += step) {
+        const pal = FLOWER_PALETTE[idx % FLOWER_PALETTE.length];
+        drawColorfulFlower(ctx, c.width / 2, y, 14, y / 45 + sideIdx, pal);
+        idx++;
       }
     });
   }
@@ -1175,30 +1390,32 @@
   window.addEventListener("resize", resizeCurtain);
   resizeCurtain();
 
-  function playOrganizedRoseSweep() {
+  function playColorfulFlowerSweep() {
     if (curtainRaf) cancelAnimationFrame(curtainRaf);
 
-    const spacing = 54;
+    const spacing = 56;
     const cols = Math.ceil(curtainCanvas.width / spacing) + 1;
     const rows = Math.ceil(curtainCanvas.height / spacing) + 1;
-    const roses = [];
+    const flowers = [];
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const jitterX = ((r + c) % 2 === 0 ? 7 : -7);
-        const jitterY = ((r * 3 + c) % 2 === 0 ? 5 : -5);
+        const jitterX = ((r * 7 + c * 13) % 15) - 7;
+        const jitterY = ((r * 11 + c * 5) % 13) - 6;
         const homeX = c * spacing + jitterX;
         const homeY = r * spacing + jitterY;
+        const pal = FLOWER_PALETTE[(r * 3 + c) % FLOWER_PALETTE.length];
 
-        roses.push({
+        flowers.push({
           x: curtainCanvas.width / 2,
           y: curtainCanvas.height / 2,
           homeX,
           homeY,
-          fallSpeed: 6.2 + (c % 3) * 0.9,
-          size: 24,
-          rot: (r * 0.4 + c * 0.25),
-          vRot: ((r + c) % 2 === 0 ? 0.03 : -0.03)
+          fallSpeed: 6.5 + (c % 4) * 0.85,
+          size: 23,
+          rot: r * 0.5 + c * 0.3,
+          vRot: (r + c) % 2 === 0 ? 0.032 : -0.032,
+          pal
         });
       }
     }
@@ -1210,19 +1427,19 @@
       fCtx.clearRect(0, 0, curtainCanvas.width, curtainCanvas.height);
       let visibleCount = 0;
 
-      for (const item of roses) {
+      for (const item of flowers) {
         if (elapsed < 340) {
           item.x += (item.homeX - item.x) * 0.24;
           item.y += (item.homeY - item.y) * 0.24;
         } else {
           item.y += item.fallSpeed;
-          item.x += Math.sin(item.y * 0.025 + item.homeX) * 0.55;
+          item.x += Math.sin(item.y * 0.025 + item.homeX) * 0.6;
         }
         item.rot += item.vRot;
 
         if (item.y < curtainCanvas.height + 45) {
           visibleCount++;
-          drawRealisticRose(fCtx, item.x, item.y, item.size, item.rot, model.accentColor, "#5c112d");
+          drawColorfulFlower(fCtx, item.x, item.y, item.size, item.rot, item.pal);
         }
       }
 
@@ -1350,33 +1567,73 @@
     }
   }
 
+  function resolveNoteLayout(cfg, idx) {
+    const posChoices = ["right", "left", "center"];
+    const tiltAngles = [-4.5, 4.5, -2.5, 3];
+
+    let pos = cfg.pos;
+    if (!pos || pos === "random") {
+      pos = posChoices[(idx * 2 + Math.floor(Math.random() * 3)) % posChoices.length];
+    }
+
+    let deg = 0;
+    if (cfg.tilt === "tilt-right") {
+      deg = 3.5 + Math.random() * 2;
+    } else if (cfg.tilt === "tilt-left") {
+      deg = -(3.5 + Math.random() * 2);
+    } else {
+      deg = tiltAngles[Math.floor(Math.random() * tiltAngles.length)];
+    }
+
+    return { posClass: `pos-${pos}`, deg };
+  }
+
   function buildRecipientContent() {
     setupTopCassette(true);
 
+    // الملاحظات 1 ثم 2 ثم 3 بتوزيع عشوائي وميل يحدده المرسل
     const notesBox = document.getElementById("top-notes-list");
     notesBox.innerHTML = "";
-    (model.notes || []).forEach((n) => {
-      if (!n) return;
+    let anyNote = false;
+    (model.noteConfigs || []).forEach((cfg, idx) => {
+      if (!cfg || !cfg.text) return;
+      anyNote = true;
+      const layout = resolveNoteLayout(cfg, idx);
       const item = document.createElement("div");
-      item.className = "top-note-item";
-      item.textContent = n;
+      item.className = `scattered-note-card ${layout.posClass}`;
+      item.style.transform = `rotate(${layout.deg.toFixed(1)}deg)`;
+      item.textContent = cfg.text;
       notesBox.appendChild(item);
     });
+    notesBox.style.display = anyNote ? "flex" : "none";
 
+    // الصور بإطار ذهبي منقش وتوزيع متفرق عشوائي
     const photosBox = document.getElementById("recipient-photos");
     photosBox.innerHTML = "";
+    const photoPosPool = ["p-right", "p-left", "p-center", "p-right", "p-left"];
+
     (model.photos || []).forEach((p, i) => {
       if (!p || (!p.img && !p.note)) return;
-      const card = document.createElement("div");
-      card.className = "recipient-photo-card";
-      card.innerHTML = `
-        ${p.img ? `<img src="${p.img}" alt="صورة ${i + 1}">` : ""}
-        ${p.note ? `<div class="recipient-photo-note">${p.note}</div>` : ""}
+      const posClass = photoPosPool[i % photoPosPool.length];
+      const tiltDeg = ((i % 2 === 0 ? 1 : -1) * (1.8 + (i % 3) * 0.9)).toFixed(1);
+
+      const wrap = document.createElement("div");
+      wrap.className = `gold-ornate-wrapper ${posClass}`;
+      wrap.style.transform = `rotate(${tiltDeg}deg)`;
+      wrap.innerHTML = `
+        <div class="gold-inner-card">
+          ${p.img ? `<img src="${p.img}" alt="صورة ${i + 1}">` : ""}
+          ${p.note ? `<div class="recipient-photo-note">${p.note}</div>` : ""}
+        </div>
       `;
-      photosBox.appendChild(card);
+      photosBox.appendChild(wrap);
     });
 
-    document.getElementById("revealed-letter-card").classList.remove("open");
+    // تهيئة ظرف الرسالة الكبيرة (تبقى مفتوحة إذا فتحها المستلم سابقاً)
+    bigLetterOpened = false;
+    document.getElementById("big-letter-envelope").classList.remove("opened");
+    document.getElementById("revealed-letter-card").classList.remove("opened");
+
     const fromTxt = model.from || "المرسل";
     const toTxt = model.to || "المستقبل";
     document.getElementById("revealed-parties").textContent = `من: ${fromTxt}  —  إلى: ${toTxt}`;
@@ -1388,18 +1645,24 @@
     document.getElementById("revealed-signoff").textContent = model.greeting || `مع تحيات ${fromTxt}`;
   }
 
-  function revealFinalLetter() {
+  function openBigLetterEnvelope() {
+    const env = document.getElementById("big-letter-envelope");
     const card = document.getElementById("revealed-letter-card");
-    card.classList.add("open");
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    env.classList.add("opened");
+    card.classList.add("opened");
+    bigLetterOpened = true;
+
+    if (card.scrollIntoView) {
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
-  function openEnvelopeAndReleaseRoses() {
+  function openEnvelopeAndReleaseFlowers() {
     const env = document.getElementById("envelope-unit");
     if (env.classList.contains("open")) return;
     env.classList.add("open");
 
-    playOrganizedRoseSweep();
+    playColorfulFlowerSweep();
 
     setTimeout(() => {
       document.getElementById("envelope-screen").classList.remove("active");
@@ -1412,19 +1675,43 @@
     }, 450);
   }
 
+  function normalizeLoadedData(d) {
+    let noteConfigs = [
+      { text: "", pos: "right", tilt: "tilt-right" },
+      { text: "", pos: "left", tilt: "tilt-left" },
+      { text: "", pos: "right", tilt: "tilt-left" }
+    ];
+
+    if (Array.isArray(d.noteConfigs)) {
+      noteConfigs = d.noteConfigs.slice(0, 3).map((item, idx) => ({
+        text: item?.text || "",
+        pos: item?.pos || (idx === 0 ? "right" : idx === 1 ? "left" : "random"),
+        tilt: item?.tilt || (idx % 2 === 0 ? "tilt-right" : "tilt-left")
+      }));
+    } else if (Array.isArray(d.notes)) {
+      noteConfigs = d.notes.slice(0, 3).map((txt, idx) => ({
+        text: txt || "",
+        pos: idx === 0 ? "right" : idx === 1 ? "left" : "random",
+        tilt: idx % 2 === 0 ? "tilt-right" : "tilt-left"
+      }));
+    }
+
+    while (noteConfigs.length < 3) {
+      noteConfigs.push({ text: "", pos: "random", tilt: "random" });
+    }
+
+    const photos = Array.isArray(d.photos) ? d.photos.slice(0, 5) : [];
+    while (photos.length < 5) photos.push({ img: "", note: "" });
+
+    return { ...model, ...d, noteConfigs, photos };
+  }
+
   function boot() {
     const hash = window.location.hash || "";
     if (hash.startsWith("#gift=")) {
       const parsed = fromBase64Url(hash.slice(6));
       if (parsed && typeof parsed.password === "string") {
-        model = {
-          ...model,
-          ...parsed,
-          notes: Array.isArray(parsed.notes) ? parsed.notes.slice(0, 3) : ["", "", ""],
-          photos: Array.isArray(parsed.photos) ? parsed.photos.slice(0, 5) : model.photos
-        };
-        while (model.notes.length < 3) model.notes.push("");
-        while (model.photos.length < 5) model.photos.push({ img: "", note: "" });
+        model = normalizeLoadedData(parsed);
         applyColorPair(model.bgColor, model.accentColor);
         document.getElementById("lock-overlay").classList.add("active");
         return;
@@ -1434,15 +1721,7 @@
     try {
       const saved = localStorage.getItem(DRAFT_STORAGE);
       if (saved) {
-        const d = JSON.parse(saved);
-        model = {
-          ...model,
-          ...d,
-          notes: Array.isArray(d.notes) ? d.notes.slice(0, 3) : ["", "", ""],
-          photos: Array.isArray(d.photos) ? d.photos.slice(0, 5) : model.photos
-        };
-        while (model.notes.length < 3) model.notes.push("");
-        while (model.photos.length < 5) model.photos.push({ img: "", note: "" });
+        model = normalizeLoadedData(JSON.parse(saved));
       }
     } catch {}
 
