@@ -7,13 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-pink: #ffe6ef;
-    --panel-bg: #fff9fb;
-    --rose-main: #d85284;
-    --rose-dark: #9e2956;
-    --rose-soft: #f8bfd4;
-    --ink: #471226;
-    --ink-muted: #7a334e;
+    --theme-bg: #ffe6ef;
+    --theme-accent: #c83e70;
+    --theme-surface: #fff9fb;
+    --theme-border: #f5bfd3;
+    --ink: #3e1222;
+    --ink-soft: #75334b;
   }
 
   * {
@@ -23,109 +22,95 @@
   }
 
   body {
-    background: var(--bg-pink);
+    background-color: var(--theme-bg);
     color: var(--ink);
     font-family: 'Tajawal', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* ورود ثابتة على الجوانب في صفحة المستقبل */
-  .side-roses {
+  /* ورود جانبية هادئة داخل صفحة المستقبل */
+  .side-floral-strip {
     position: fixed;
     top: 0;
     bottom: 0;
-    width: 44px;
+    width: 34px;
     pointer-events: none;
-    z-index: 25;
+    z-index: 20;
     display: none;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-    font-size: 20px;
-    opacity: 0.85;
   }
 
-  .side-roses.left {
-    left: 2px;
+  .side-floral-strip.left {
+    left: 0;
   }
 
-  .side-roses.right {
-    right: 2px;
+  .side-floral-strip.right {
+    right: 0;
   }
 
-  .side-roses.visible {
-    display: flex;
-  }
-
-  @media (max-width: 600px) {
-    .side-roses {
-      width: 26px;
-      font-size: 15px;
-    }
+  .side-floral-strip.active {
+    display: block;
   }
 
   /* ==================== 1. صفحة المرسل ==================== */
-  #sender-view {
+  #sender-page {
     max-width: 720px;
     margin: 0 auto;
     padding: 26px 16px 80px;
     display: none;
   }
 
-  #sender-view.active {
+  #sender-page.active {
     display: block;
   }
 
-  .sender-box {
-    background: var(--panel-bg);
-    border: 2px solid var(--rose-soft);
-    border-radius: 24px;
+  .sender-card {
+    background: var(--theme-surface);
+    border: 2px solid var(--theme-border);
+    border-radius: 22px;
     padding: 24px 20px;
-    box-shadow: 0 14px 36px rgba(158, 41, 86, 0.14);
+    box-shadow: 0 14px 34px rgba(62, 18, 34, 0.12);
   }
 
-  .sender-header {
+  .sender-title {
     text-align: center;
-    margin-bottom: 22px;
-  }
-
-  .sender-header h1 {
     font-family: 'Amiri', serif;
     font-size: 29px;
-    color: var(--rose-dark);
+    color: var(--theme-accent);
     margin-bottom: 6px;
   }
 
-  .sender-header p {
+  .sender-sub {
+    text-align: center;
     font-size: 13.5px;
-    color: var(--ink-muted);
+    color: var(--ink-soft);
+    margin-bottom: 20px;
   }
 
-  .field-card {
+  .box-item {
     background: #ffffff;
-    border: 1.5px solid var(--rose-soft);
+    border: 1.5px solid var(--theme-border);
     border-radius: 16px;
     padding: 15px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
   }
 
-  .field-title {
+  .box-label {
     display: block;
-    font-size: 14.5px;
     font-weight: 700;
-    color: var(--rose-dark);
+    font-size: 14.5px;
+    color: var(--theme-accent);
     margin-bottom: 9px;
   }
 
-  .grid-2 {
+  .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
-  @media (max-width: 520px) {
-    .grid-2 {
+  @media (max-width: 540px) {
+    .row-2 {
       grid-template-columns: 1fr;
     }
   }
@@ -134,8 +119,8 @@
   textarea,
   select {
     width: 100%;
-    padding: 11px 13px;
-    border: 1.5px solid var(--rose-soft);
+    padding: 10px 12px;
+    border: 1.5px solid var(--theme-border);
     border-radius: 11px;
     font-family: 'Tajawal', sans-serif;
     font-size: 14px;
@@ -147,136 +132,152 @@
   input[type="text"]:focus,
   textarea:focus,
   select:focus {
-    border-color: var(--rose-main);
+    border-color: var(--theme-accent);
   }
 
   textarea {
-    min-height: 120px;
+    min-height: 115px;
     resize: vertical;
     line-height: 1.75;
   }
 
-  .lang-row {
-    margin-top: 10px;
+  /* تخصيص الألوان */
+  .palette-presets {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--ink-muted);
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
   }
 
-  .lang-row select {
-    max-width: 210px;
-    padding: 7px 10px;
-    font-size: 13px;
+  .preset-chip {
+    border: 1.5px solid var(--theme-border);
+    background: #fff8fb;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
   }
 
-  /* 5 صور مع ملاحظة لكل صورة */
-  .photos-5-list {
+  .color-pickers {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
 
-  .photo-box {
-    border: 1.5px dashed var(--rose-main);
-    border-radius: 14px;
-    padding: 10px;
-    background: #fff8fb;
-  }
-
-  .photo-box-head {
+  .color-picker-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff9fb;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    padding: 8px 12px;
     font-size: 13px;
     font-weight: 700;
-    color: var(--rose-dark);
+  }
+
+  .color-picker-field input[type="color"] {
+    width: 42px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .notes-3-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+  }
+
+  .photo-card-input {
+    border: 1.5px dashed var(--theme-accent);
+    border-radius: 13px;
+    padding: 10px;
+    background: #fff9fb;
+  }
+
+  .photo-card-input .p-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--theme-accent);
     margin-bottom: 6px;
   }
 
-  .photo-box input[type="file"] {
+  .photo-card-input input[type="file"] {
     width: 100%;
-    font-size: 11.5px;
-    margin-bottom: 8px;
+    font-size: 11px;
+    margin-bottom: 6px;
   }
 
-  .photo-box img {
+  .photo-card-input img {
     width: 100%;
-    height: 92px;
+    height: 86px;
     object-fit: cover;
-    border-radius: 9px;
-    margin-bottom: 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
     display: none;
   }
 
-  .photo-box img.show {
+  .photo-card-input img.show {
     display: block;
   }
 
-  .photo-box input[type="text"] {
-    padding: 8px 10px;
-    font-size: 12.5px;
-  }
-
-  .save-btn {
+  .save-action-btn {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: none;
-    border-radius: 14px;
-    background: linear-gradient(45deg, var(--rose-main), var(--rose-dark));
-    color: #fff;
+    border-radius: 13px;
+    background: var(--theme-accent);
+    color: #ffffff;
     font-family: 'Tajawal', sans-serif;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(158, 41, 86, 0.25);
+    box-shadow: 0 8px 20px rgba(62, 18, 34, 0.2);
   }
 
-  .error-banner {
-    margin-top: 10px;
+  .sender-error {
     color: #b71c1c;
     font-size: 13px;
+    margin-top: 8px;
     display: none;
   }
 
-  /* نتيجة الحفظ: QR على شكل قلب + الرابط */
-  .result-panel {
-    margin-top: 20px;
+  .output-box {
+    margin-top: 18px;
     background: #fff0f6;
-    border: 2px solid var(--rose-main);
-    border-radius: 18px;
-    padding: 18px;
+    border: 2px solid var(--theme-accent);
+    border-radius: 16px;
+    padding: 16px;
     text-align: center;
     display: none;
   }
 
-  .result-panel.show {
+  .output-box.show {
     display: block;
   }
 
-  .heart-qr-wrap {
-    margin: 12px auto;
-    width: 250px;
-    height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #heart-qr-canvas {
-    width: 240px;
-    height: 230px;
-  }
-
-  .link-copy-bar {
+  .link-row {
     display: flex;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
-  .copy-action {
+  .copy-btn {
     padding: 9px 14px;
     border: none;
     border-radius: 10px;
-    background: var(--rose-dark);
+    background: var(--theme-accent);
     color: #fff;
     font-family: 'Tajawal', sans-serif;
     font-weight: 700;
@@ -284,11 +285,11 @@
     white-space: nowrap;
   }
 
-  /* ==================== 2. صفحة المستقبل: الباسورد ==================== */
-  #receiver-auth {
+  /* ==================== 2. شاشة الباسورد للمستقبل ==================== */
+  #lock-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, #ffd4e4 0%, #fff0f6 100%);
+    background-color: var(--theme-bg);
     display: none;
     align-items: center;
     justify-content: center;
@@ -296,46 +297,46 @@
     z-index: 800;
   }
 
-  #receiver-auth.active {
+  #lock-overlay.active {
     display: flex;
   }
 
-  .auth-card {
-    background: rgba(255, 255, 255, 0.96);
-    border: 2px solid var(--rose-soft);
-    border-radius: 24px;
-    padding: 32px 22px;
-    max-width: 380px;
+  .lock-panel {
+    background: var(--theme-surface);
+    border: 2px solid var(--theme-border);
+    border-radius: 22px;
+    padding: 30px 22px;
+    max-width: 370px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 16px 38px rgba(158, 41, 86, 0.18);
+    box-shadow: 0 14px 34px rgba(62, 18, 34, 0.16);
   }
 
-  .auth-card h2 {
+  .lock-panel h2 {
     font-family: 'Amiri', serif;
-    font-size: 28px;
-    color: var(--rose-dark);
+    font-size: 27px;
+    color: var(--theme-accent);
     margin: 8px 0 6px;
   }
 
-  .auth-card p {
+  .lock-panel p {
     font-size: 14px;
-    color: var(--ink-muted);
-    margin-bottom: 16px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
   }
 
-  .auth-err {
+  .lock-err {
     color: #c62828;
     font-size: 13px;
-    margin-top: 9px;
+    margin-top: 8px;
     display: none;
   }
 
   /* ==================== 3. الظرف بعد الباسورد ==================== */
-  #envelope-stage {
+  #envelope-screen {
     position: fixed;
     inset: 0;
-    background: rgba(255, 230, 239, 0.92);
+    background-color: var(--theme-bg);
     display: none;
     flex-direction: column;
     align-items: center;
@@ -344,253 +345,309 @@
     padding: 20px;
   }
 
-  #envelope-stage.active {
+  #envelope-screen.active {
     display: flex;
   }
 
-  .env-box {
+  .envelope-unit {
     position: relative;
-    width: 270px;
-    height: 180px;
+    width: 265px;
+    height: 175px;
     cursor: pointer;
-    transition: transform 0.4s ease, opacity 0.5s ease;
+    transition: transform 0.3s ease;
   }
 
-  .env-box:hover {
+  .envelope-unit:hover {
     transform: scale(1.03);
   }
 
-  .env-back {
+  .envelope-shell {
     width: 100%;
     height: 100%;
-    background: #e46f9b;
-    border-radius: 0 0 16px 16px;
-    box-shadow: 0 16px 36px rgba(158, 41, 86, 0.25);
+    background: var(--theme-accent);
+    border-radius: 0 0 15px 15px;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 14px 32px rgba(62, 18, 34, 0.22);
   }
 
-  .env-back::before {
+  .envelope-shell::before {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    border-left: 135px solid #c94c7b;
-    border-right: 135px solid #c94c7b;
-    border-top: 90px solid transparent;
-    border-bottom: 90px solid #e46f9b;
+    border-left: 132.5px solid rgba(0, 0, 0, 0.16);
+    border-right: 132.5px solid rgba(0, 0, 0, 0.16);
+    border-top: 88px solid transparent;
+    border-bottom: 88px solid rgba(255, 255, 255, 0.14);
   }
 
-  .env-flap {
+  .envelope-lid {
     position: absolute;
     top: 0;
     left: 0;
     width: 0;
     height: 0;
-    border-left: 135px solid transparent;
-    border-right: 135px solid transparent;
-    border-top: 105px solid #f48cb3;
+    border-left: 132.5px solid transparent;
+    border-right: 132.5px solid transparent;
+    border-top: 102px solid var(--theme-accent);
+    filter: brightness(1.12);
     transform-origin: top;
-    transition: transform 0.5s ease;
+    transition: transform 0.45s ease;
     z-index: 3;
   }
 
-  .env-box.open .env-flap {
+  .envelope-unit.open .envelope-lid {
     transform: rotateX(180deg);
   }
 
-  .env-seal {
+  .envelope-badge {
     position: absolute;
-    top: 78px;
+    top: 74px;
     left: 50%;
     transform: translateX(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #fff5f8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    z-index: 4;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
-  }
-
-  .env-hint {
-    margin-top: 20px;
+    background: var(--theme-surface);
+    color: var(--theme-accent);
+    border: 1.5px solid var(--theme-border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
     font-weight: 700;
-    color: var(--rose-dark);
-    background: #fff;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 14px;
+    z-index: 4;
+    white-space: nowrap;
   }
 
-  /* طبقة الورد التي تغطي الشاشة ثم تنزل للأسفل */
-  #rose-curtain-canvas {
+  /* طبقة الورد الواقعي المنظم: تغطي الشاشة ثم تنزل للأسفل بسرعة وسلاسة */
+  #floral-curtain {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 950;
   }
 
-  /* ==================== 4. محتوى المستقبل بعد نزول الورد ==================== */
-  #recipient-main {
+  /* ==================== 4. محتوى المستقبل ==================== */
+  #recipient-view {
     display: none;
-    max-width: 680px;
+    max-width: 660px;
     margin: 0 auto;
-    padding: 24px 48px 90px;
+    padding: 22px 44px 90px;
   }
 
-  #recipient-main.active {
+  #recipient-view.active {
     display: block;
   }
 
   @media (max-width: 600px) {
-    #recipient-main {
-      padding: 20px 30px 80px;
+    #recipient-view {
+      padding: 18px 34px 80px;
     }
   }
 
-  /* خانة كبيرة في الأعلى لتشغيل الأغنية مع زر توقف / استمرار */
-  .song-stage-box {
-    background: #ffffff;
-    border: 2px solid var(--rose-main);
-    border-radius: 20px;
-    padding: 16px;
-    margin-bottom: 26px;
-    box-shadow: 0 12px 30px rgba(158, 41, 86, 0.14);
+  /* شريط الكاسيت في الأعلى (عنوان الأغنية + انطلاق / توقف فقط) */
+  .cassette-bar {
+    background: var(--theme-surface);
+    border: 2px solid var(--theme-border);
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px rgba(62, 18, 34, 0.12);
   }
 
-  .song-stage-top {
+  .cassette-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+    gap: 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--theme-border);
+    border-radius: 14px;
+    padding: 10px 14px;
   }
 
-  .song-stage-label {
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--rose-dark);
-  }
-
-  .toggle-play-btn {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(45deg, var(--rose-main), var(--rose-dark));
-    color: #fff;
-    font-family: 'Tajawal', sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .song-player-frame {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff4f8;
-    min-height: 76px;
+  .cassette-reels {
     display: flex;
     align-items: center;
-    justify-content: center;
-    border: 1px solid var(--rose-soft);
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .song-player-frame iframe {
-    width: 100%;
-    height: 190px;
-    border: 0;
+  .reel {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid var(--theme-accent);
+    position: relative;
+    background: var(--theme-bg);
   }
 
-  .song-player-frame audio {
-    width: 100%;
-    padding: 8px;
+  .reel::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--theme-accent);
   }
 
-  .song-empty-note {
+  .reel.spinning {
+    animation: spinReel 1.6s linear infinite;
+  }
+
+  @keyframes spinReel {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .cassette-song-title {
+    flex: 1;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cassette-toggle-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--theme-accent);
+    color: #ffffff;
+    font-family: 'Tajawal', sans-serif;
     font-size: 13px;
-    color: var(--ink-muted);
-    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .hidden-media-host {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* الملاحظات الثلاث أسفل الكاسيت */
+  .top-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .top-note-item {
+    background: var(--theme-surface);
+    border: 1.5px solid var(--theme-border);
+    border-right: 4px solid var(--theme-accent);
+    border-radius: 14px;
+    padding: 12px 15px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    box-shadow: 0 6px 16px rgba(62, 18, 34, 0.08);
   }
 
   /* الصور وملاحظاتها */
-  .photos-gallery {
+  .recipient-photos {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 26px;
   }
 
-  .gallery-card {
-    background: #ffffff;
-    border: 1.5px solid var(--rose-soft);
-    border-radius: 20px;
-    padding: 13px 13px 18px;
-    box-shadow: 0 10px 26px rgba(158, 41, 86, 0.12);
+  .recipient-photo-card {
+    background: var(--theme-surface);
+    border: 1.5px solid var(--theme-border);
+    border-radius: 18px;
+    padding: 12px 12px 16px;
+    box-shadow: 0 10px 24px rgba(62, 18, 34, 0.1);
     text-align: center;
   }
 
-  .gallery-card img {
+  .recipient-photo-card img {
     width: 100%;
-    max-height: 420px;
+    max-height: 410px;
     object-fit: cover;
-    border-radius: 14px;
+    border-radius: 12px;
     margin-bottom: 10px;
   }
 
-  .gallery-note {
-    font-size: 15px;
-    color: var(--rose-dark);
-    font-weight: 500;
-    line-height: 1.6;
-  }
-
-  /* بطاقة الرسالة الكاملة في الأسفل */
-  .final-letter-card {
-    background: #ffffff;
-    border: 2px solid var(--rose-soft);
-    border-radius: 22px;
-    padding: 28px 22px;
-    box-shadow: 0 12px 30px rgba(158, 41, 86, 0.14);
-  }
-
-  .letter-parties-line {
+  .recipient-photo-note {
     font-size: 14.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* الظرف الصغير في الأسفل (اضغط هنا) وعند الضغط تظهر الرسالة */
+  .bottom-letter-trigger-wrap {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .mini-envelope-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--theme-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
     font-weight: 700;
-    color: var(--rose-dark);
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(62, 18, 34, 0.2);
+  }
+
+  .revealed-letter-card {
+    display: none;
+    background: var(--theme-surface);
+    border: 2px solid var(--theme-border);
+    border-radius: 22px;
+    padding: 26px 22px;
+    box-shadow: 0 12px 28px rgba(62, 18, 34, 0.12);
+  }
+
+  .revealed-letter-card.open {
+    display: block;
+  }
+
+  .revealed-parties {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--theme-accent);
     margin-bottom: 14px;
     padding-bottom: 10px;
-    border-bottom: 1px dashed var(--rose-soft);
+    border-bottom: 1px dashed var(--theme-border);
   }
 
-  .letter-full-text {
+  .revealed-body {
     font-family: 'Amiri', serif;
     font-size: 22px;
     line-height: 1.95;
     white-space: pre-line;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .letter-signoff {
+  .revealed-signoff {
     font-weight: 700;
-    font-size: 15px;
-    color: var(--rose-dark);
+    font-size: 14.5px;
+    color: var(--theme-accent);
     text-align: left;
   }
 
-  .edit-return-btn {
+  .back-edit-btn {
     position: fixed;
     bottom: 14px;
     left: 14px;
     z-index: 1000;
-    background: #fff;
-    color: var(--rose-dark);
-    border: 1.5px solid var(--rose-soft);
-    border-radius: 50px;
+    background: var(--theme-surface);
+    color: var(--theme-accent);
+    border: 1.5px solid var(--theme-border);
+    border-radius: 999px;
     padding: 7px 13px;
     font-size: 12px;
     font-weight: 700;
@@ -598,149 +655,184 @@
     display: none;
   }
 
-  .edit-return-btn.show {
+  .back-edit-btn.show {
     display: inline-block;
   }
 </style>
 </head>
 <body>
 
-  <!-- ورود ثابتة على الجوانب في واجهة المستقبل -->
-  <div class="side-roses right" id="side-roses-right">🌹🌸🌺🌷🌹🌸🌺🌷</div>
-  <div class="side-roses left" id="side-roses-left">🌷🌺🌸🌹🌷🌺🌸🌹</div>
+  <!-- ورود واقعية جانبية في واجهة المستقبل -->
+  <canvas class="side-floral-strip right" id="side-strip-right" width="34" height="900"></canvas>
+  <canvas class="side-floral-strip left" id="side-strip-left" width="34" height="900"></canvas>
 
-  <button class="edit-return-btn" id="edit-return-btn" onclick="openSenderView()">✏️ صفحة المرسل</button>
+  <button class="back-edit-btn" id="back-edit-btn" onclick="switchToSender()">✏️ صفحة المرسل</button>
 
   <!-- ==================== 1. صفحة المرسل ==================== -->
   <section id="sender-view">
-    <div class="sender-box">
-      <div class="sender-header">
-        <h1>صفحة المُرسِل</h1>
-        <p>حدّد الخانات الست ثم اضغط «حفظ» لتوليد رمز QR على شكل قلب ورابط للمُستقبِل</p>
-      </div>
+    <div class="sender-card">
+      <h1 class="sender-title">صفحة المُرسِل</h1>
+      <p class="sender-sub">حدّد الألوان والبيانات والملاحظات والصور والأغنية ثم احفظ لإنشاء الرابط ورمز QR</p>
 
-      <!-- الخانة 1: ضع الباسورد -->
-      <div class="field-card">
-        <label class="field-title">1. ضع الباسورد</label>
-        <input type="text" id="f-password" placeholder="اكتب الباسورد الذي سترسله للمستقبل...">
-      </div>
-
-      <!-- الخانة 2: من إلى -->
-      <div class="field-card">
-        <label class="field-title">2. من / إلى</label>
-        <div class="grid-2">
-          <input type="text" id="f-from" placeholder="من (اسم المرسل)">
-          <input type="text" id="f-to" placeholder="إلى (اسم المستقبل)">
+      <!-- تخصيص الألوان -->
+      <div class="box-item">
+        <label class="box-label">تخصيص الألوان (اختر لونين أو لوحة جاهزة)</label>
+        <div class="palette-presets">
+          <button type="button" class="preset-chip" onclick="applyColorPair('#ffe6ef', '#c83e70')">زهري كلاسيكي</button>
+          <button type="button" class="preset-chip" onclick="applyColorPair('#fff0e8', '#c94a38')">خوخي دافئ</button>
+          <button type="button" class="preset-chip" onclick="applyColorPair('#f3e8ff', '#7b3fa0')">خزامي ناعم</button>
+          <button type="button" class="preset-chip" onclick="applyColorPair('#e8f4f8', '#256d85')">سماوي هادئ</button>
+        </div>
+        <div class="color-pickers">
+          <div class="color-picker-field">
+            <span>لون الخلفية</span>
+            <input type="color" id="c-bg" value="#ffe6ef" oninput="applyColorPair(this.value, document.getElementById('c-accent').value)">
+          </div>
+          <div class="color-picker-field">
+            <span>لون التمييز</span>
+            <input type="color" id="c-accent" value="#c83e70" oninput="applyColorPair(document.getElementById('c-bg').value, this.value)">
+          </div>
         </div>
       </div>
 
-      <!-- الخانة 3: الرسالة -->
-      <div class="field-card">
-        <label class="field-title">3. الرسالة</label>
-        <textarea id="f-message" placeholder="اكتب رسالتك كاملة هنا..."></textarea>
-        <div class="lang-row">
-          <span>اتجاه / لغة الرسالة:</span>
-          <select id="f-lang">
-            <option value="auto">تلقائي حسب النص</option>
+      <!-- 1. الباسورد -->
+      <div class="box-item">
+        <label class="box-label">1. ضع الباسورد</label>
+        <input type="text" id="s-pass" placeholder="اكتب كلمة السر التي ستعطيها للمستقبل...">
+      </div>
+
+      <!-- 2. من إلى -->
+      <div class="box-item">
+        <label class="box-label">2. من / إلى</label>
+        <div class="row-2">
+          <input type="text" id="s-from" placeholder="من (اسم المرسل)">
+          <input type="text" id="s-to" placeholder="إلى (اسم المستقبل)">
+        </div>
+      </div>
+
+      <!-- 3. الملاحظات الأولى / الثانية / الثالثة -->
+      <div class="box-item">
+        <label class="box-label">3. الملاحظات (الأولى - الثانية - الثالثة)</label>
+        <div class="notes-3-grid">
+          <input type="text" id="s-note-1" placeholder="الملاحظة الأولى...">
+          <input type="text" id="s-note-2" placeholder="الملاحظة الثانية...">
+          <input type="text" id="s-note-3" placeholder="الملاحظة الثالثة...">
+        </div>
+      </div>
+
+      <!-- 4. الصور وملاحظة أسفل كل صورة -->
+      <div class="box-item">
+        <label class="box-label">4. الصور (5 صور + ملاحظة أسفل كل صورة)</label>
+        <div class="photos-grid" id="s-photos-grid"></div>
+      </div>
+
+      <!-- 5. الرسالة + تحيات المرسل -->
+      <div class="box-item">
+        <label class="box-label">5. الرسالة وتحيات المرسل</label>
+        <textarea id="s-msg" placeholder="اكتب الرسالة هنا (بالعربية أو الإنجليزية أو الفرنسية)..."></textarea>
+        <div class="row-2" style="margin-top:10px;">
+          <select id="s-lang">
+            <option value="auto">اتجاه تلقائي حسب النص</option>
             <option value="ar">العربية (RTL)</option>
             <option value="fr">الفرنسية (LTR)</option>
             <option value="en">الإنجليزية (LTR)</option>
           </select>
+          <input type="text" id="s-greeting" placeholder="عبارة الختام (مثال: مع تحياتي)">
         </div>
       </div>
 
-      <!-- الخانة 4: الصور التي هي خمس صور -->
-      <div class="field-card">
-        <label class="field-title">4. الصور (5 صور + ملاحظة لكل صورة)</label>
-        <div class="photos-5-list" id="photos-5-list"></div>
-      </div>
-
-      <!-- الخانة 5: ملاحظات / تحيات المرسل -->
-      <div class="field-card">
-        <label class="field-title">5. ملاحظات / تحيات المرسل</label>
-        <input type="text" id="f-greeting" placeholder="مثال: مع تحياتي القلبية دائماً...">
-      </div>
-
-      <!-- الخانة 6: رابط الأغنية -->
-      <div class="field-card">
-        <label class="field-title">6. رابط الأغنية</label>
-        <input type="text" id="f-song" placeholder="ضع رابط يوتيوب (مثل https://youtu.be/...) أو رابط ملف صوتي مباشر">
-      </div>
-
-      <!-- حفظ -->
-      <button class="save-btn" onclick="saveAndBuildGift()">حفظ</button>
-      <div class="error-banner" id="sender-err"></div>
-
-      <!-- مخرج الحفظ: QR على شكل قلب + رابط -->
-      <div class="result-panel" id="result-panel">
-        <div style="font-weight:700;color:#9e2956;font-size:15px;">تم الحفظ — امسح رمز QR على شكل قلب أو أرسل الرابط</div>
-        <div class="heart-qr-wrap">
-          <canvas id="heart-qr-canvas" width="240" height="230"></canvas>
+      <!-- 6. رابط الأغنية وعنوانها -->
+      <div class="box-item">
+        <label class="box-label">6. الأغنية (عنوانها ورابطها)</label>
+        <div class="row-2">
+          <input type="text" id="s-song-title" placeholder="عنوان الأغنية في الكاسيت...">
+          <input type="text" id="s-song-url" placeholder="رابط يوتيوب أو ملف صوتي مباشر...">
         </div>
-        <div class="link-copy-bar">
-          <input type="text" id="out-link" readonly>
-          <button class="copy-action" onclick="copyGiftLink()">نسخ الرابط</button>
+      </div>
+
+      <button class="save-action-btn" onclick="saveGiftConfig()">حفظ</button>
+      <div class="sender-error" id="s-err"></div>
+
+      <div class="output-box" id="output-box">
+        <div style="font-weight:700;color:var(--theme-accent);font-size:15px;">تم الحفظ — رمز QR على شكل قلب والرابط</div>
+        <canvas id="heart-qr" width="230" height="220" style="margin:10px auto;display:block;"></canvas>
+        <div class="link-row">
+          <input type="text" id="out-url" readonly>
+          <button class="copy-btn" onclick="copyOutUrl()">نسخ الرابط</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. صفحة المستقبل: الباسورد ==================== -->
-  <section id="receiver-auth">
-    <div class="auth-card">
-      <div style="font-size:38px;">🔐</div>
+  <!-- ==================== 2. شاشة الباسورد للمستقبل ==================== -->
+  <section id="lock-overlay">
+    <div class="lock-panel">
+      <div style="font-size:34px;">🔐</div>
       <h2>أدخل الباسورد</h2>
-      <p>اكتب كلمة السر التي حددها لك المُرسِل للدخول</p>
-      <input type="text" id="auth-pass-input" placeholder="اكتب الباسورد هنا...">
-      <button class="save-btn" style="margin-top:12px;" onclick="checkReceiverPassword()">دخول</button>
-      <div class="auth-err" id="auth-err">الباسورد غير صحيح، حاول مرة أخرى</div>
+      <p>اكتب كلمة السر التي حددها لك المُرسِل</p>
+      <input type="text" id="lock-input" placeholder="اكتب الباسورد هنا...">
+      <button class="save-action-btn" style="margin-top:12px;" onclick="verifyPassword()">دخول</button>
+      <div class="lock-err" id="lock-err">الباسورد غير صحيح</div>
     </div>
   </section>
 
-  <!-- ==================== 3. الظرف ==================== -->
-  <section id="envelope-stage">
-    <div class="env-box" id="env-box" onclick="openGiftEnvelope()">
-      <div class="env-flap"></div>
-      <div class="env-seal">🌹</div>
-      <div class="env-back"></div>
+  <!-- ==================== 3. الظرف بعد الباسورد ==================== -->
+  <section id="envelope-screen">
+    <div class="envelope-unit" id="envelope-unit" onclick="openEnvelopeAndReleaseRoses()">
+      <div class="envelope-lid"></div>
+      <div class="envelope-badge">اضغط لفتح الظرف</div>
+      <div class="envelope-shell"></div>
     </div>
-    <div class="env-hint">اضغط على الظرف لفتحه</div>
   </section>
 
-  <!-- طبقة الورد الكامل ثم النزول للأسفل -->
-  <canvas id="rose-curtain-canvas"></canvas>
+  <!-- طبقة الورد الواقعي المنظم -->
+  <canvas id="floral-curtain"></canvas>
+
+  <!-- مشغل الصوت المخفي -->
+  <div class="hidden-media-host" id="hidden-media-host"></div>
 
   <!-- ==================== 4. محتوى المستقبل ==================== -->
-  <main id="recipient-main">
-    <!-- خانة كبيرة في الأعلى للأغنية مع خيار توقف أو استمرار -->
-    <section class="song-stage-box" id="song-stage-box">
-      <div class="song-stage-top">
-        <div class="song-stage-label">🎵 الأغنية</div>
-        <button class="toggle-play-btn" id="toggle-play-btn" onclick="toggleSongPlayback()">توقف</button>
+  <main id="recipient-view">
+    <!-- شريط الكاسيت في الأعلى (عنوان الأغنية + انطلاق / توقف فقط) -->
+    <section class="cassette-bar">
+      <div class="cassette-inner">
+        <div class="cassette-reels">
+          <div class="reel" id="reel-l"></div>
+          <div class="reel" id="reel-r"></div>
+        </div>
+        <div class="cassette-song-title" id="cassette-title">الأغنية</div>
+        <button class="cassette-toggle-btn" id="cassette-btn" onclick="toggleCassette()">انطلاق</button>
       </div>
-      <div class="song-player-frame" id="song-player-frame"></div>
     </section>
 
-    <!-- الصور الخمس وملاحظاتها -->
-    <section class="photos-gallery" id="photos-gallery"></section>
+    <!-- الملاحظات الأولى والثانية والثالثة -->
+    <section class="top-notes-list" id="top-notes-list"></section>
 
-    <!-- الرسالة الكاملة مع من فلان إلى فلان وفي آخرها مع تحيات المرسل -->
-    <section class="final-letter-card">
-      <div class="letter-parties-line" id="letter-parties-line"></div>
-      <div class="letter-full-text" id="letter-full-text"></div>
-      <div class="letter-signoff" id="letter-signoff"></div>
+    <!-- الصور وملاحظة أسفل كل صورة -->
+    <section class="recipient-photos" id="recipient-photos"></section>
+
+    <!-- ظرف صغير في الأسفل: اضغط هنا -> يظهر الرسالة -->
+    <div class="bottom-letter-trigger-wrap">
+      <button class="mini-envelope-btn" onclick="revealFinalLetter()">✉️ اضغط هنا</button>
+    </div>
+
+    <section class="revealed-letter-card" id="revealed-letter-card">
+      <div class="revealed-parties" id="revealed-parties"></div>
+      <div class="revealed-body" id="revealed-body"></div>
+      <div class="revealed-signoff" id="revealed-signoff"></div>
     </section>
   </main>
 
 <script>
-  const STORAGE_DRAFT_KEY = "gift_sender_draft_v3";
+  const DRAFT_STORAGE = "gift_custom_studio_v4";
 
-  let giftData = {
+  let model = {
+    bgColor: "#ffe6ef",
+    accentColor: "#c83e70",
     password: "",
     from: "",
     to: "",
-    message: "",
-    lang: "auto",
+    notes: ["", "", ""],
     photos: [
       { img: "", note: "" },
       { img: "", note: "" },
@@ -748,79 +840,91 @@
       { img: "", note: "" },
       { img: "", note: "" }
     ],
+    message: "",
+    lang: "auto",
     greeting: "",
+    songTitle: "",
     songUrl: ""
   };
 
-  let isPlayingSong = true;
-  let directAudioEl = null;
+  let songActive = false;
+  let audioNode = null;
 
-  // بناء 5 خانات للصور مع ملاحظة لكل صورة
-  function renderFivePhotoInputs() {
-    const container = document.getElementById("photos-5-list");
-    container.innerHTML = "";
+  function applyColorPair(bgHex, accentHex) {
+    model.bgColor = bgHex || "#ffe6ef";
+    model.accentColor = accentHex || "#c83e70";
+    document.documentElement.style.setProperty("--theme-bg", model.bgColor);
+    document.documentElement.style.setProperty("--theme-accent", model.accentColor);
+    document.getElementById("c-bg").value = model.bgColor;
+    document.getElementById("c-accent").value = model.accentColor;
+    drawSideFloralStrips();
+  }
+
+  function escHtmlAttr(v) {
+    return String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  }
+
+  function renderPhotoInputs() {
+    const grid = document.getElementById("s-photos-grid");
+    grid.innerHTML = "";
     for (let i = 0; i < 5; i++) {
-      const item = giftData.photos[i] || { img: "", note: "" };
-      const card = document.createElement("div");
-      card.className = "photo-box";
-      card.innerHTML = `
-        <div class="photo-box-head">صورة ${i + 1}</div>
-        <input type="file" accept="image/*" onchange="onPhotoFileSelect(${i}, this)">
-        <img id="p-img-${i}" src="${item.img || ""}" class="${item.img ? "show" : ""}" alt="معاينة ${i + 1}">
-        <input type="text" id="p-note-${i}" value="${escapeAttr(item.note || "")}" placeholder="ملاحظة بسيطة للصورة ${i + 1}..." oninput="onPhotoNoteChange(${i}, this.value)">
+      const p = model.photos[i] || { img: "", note: "" };
+      const div = document.createElement("div");
+      div.className = "photo-card-input";
+      div.innerHTML = `
+        <div class="p-title">صورة ${i + 1}</div>
+        <input type="file" accept="image/*" onchange="onPickPhoto(${i}, this)">
+        <img id="prev-img-${i}" src="${p.img || ""}" class="${p.img ? "show" : ""}" alt="صورة ${i + 1}">
+        <input type="text" id="prev-note-${i}" value="${escHtmlAttr(p.note)}" placeholder="ملاحظة أسفل الصورة ${i + 1}..." oninput="onEditPhotoNote(${i}, this.value)">
       `;
-      container.appendChild(card);
+      grid.appendChild(div);
     }
   }
 
-  function escapeAttr(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  }
-
-  function compressPhotoData(file, maxDim = 480, quality = 0.45) {
+  function compressImage(file, maxEdge = 460, quality = 0.45) {
     return new Promise((resolve) => {
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const w = Math.max(1, Math.round(img.width * ratio));
-          const h = Math.max(1, Math.round(img.height * ratio));
+          const k = Math.min(1, maxEdge / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * k));
+          const h = Math.max(1, Math.round(img.height * k));
           const c = document.createElement("canvas");
           c.width = w;
           c.height = h;
           c.getContext("2d").drawImage(img, 0, 0, w, h);
           resolve(c.toDataURL("image/jpeg", quality));
         };
-        img.src = ev.target.result;
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     });
   }
 
-  async function onPhotoFileSelect(idx, inputEl) {
-    const file = inputEl.files?.[0];
+  async function onPickPhoto(idx, inp) {
+    const file = inp.files?.[0];
     if (!file) return;
-    const dataUrl = await compressPhotoData(file);
-    giftData.photos[idx].img = dataUrl;
-    const imgEl = document.getElementById(`p-img-${idx}`);
-    imgEl.src = dataUrl;
-    imgEl.classList.add("show");
+    const data = await compressImage(file);
+    model.photos[idx].img = data;
+    const img = document.getElementById(`prev-img-${idx}`);
+    img.src = data;
+    img.classList.add("show");
   }
 
-  function onPhotoNoteChange(idx, val) {
-    if (!giftData.photos[idx]) giftData.photos[idx] = { img: "", note: "" };
-    giftData.photos[idx].note = val;
+  function onEditPhotoNote(idx, val) {
+    if (!model.photos[idx]) model.photos[idx] = { img: "", note: "" };
+    model.photos[idx].note = val;
   }
 
-  function encodePayload(obj) {
+  function toBase64Url(obj) {
     const bytes = new TextEncoder().encode(JSON.stringify(obj));
     let bin = "";
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
 
-  function decodePayload(str) {
+  function fromBase64Url(str) {
     try {
       let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
       while (b64.length % 4) b64 += "=";
@@ -833,19 +937,17 @@
     }
   }
 
-  // رسم رمز مصفوفة قابلة للمسح داخل إطار قلب (نسخة مبسطة عالية التباين داخل قلب)
-  function drawHeartQR(canvasEl, textPayload) {
-    const ctx = canvasEl.getContext("2d");
-    const w = canvasEl.width;
-    const h = canvasEl.height;
+  function drawHeartShapeQR(canvas, text) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // مسار القلب
-    function traceHeart() {
+    function heartPath() {
       ctx.beginPath();
       const cx = w / 2;
       const cy = h * 0.54;
-      const s = Math.min(w, h) * 0.042;
+      const s = Math.min(w, h) * 0.041;
       for (let t = 0; t <= Math.PI * 2 + 0.02; t += 0.02) {
         const x = cx + 16 * Math.pow(Math.sin(t), 3) * s;
         const y = cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
@@ -856,364 +958,481 @@
     }
 
     ctx.save();
-    traceHeart();
+    heartPath();
     ctx.fillStyle = "#ffffff";
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = "#9e2956";
+    ctx.strokeStyle = model.accentColor;
     ctx.stroke();
     ctx.clip();
 
-    // توليد شبكة بيانات محددة من النص داخل القلب مع مربعي تحديد في الأعلى
-    let hash = 2166136261;
-    for (let i = 0; i < textPayload.length; i++) {
-      hash ^= textPayload.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
+    let hVal = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hVal ^= text.charCodeAt(i);
+      hVal = Math.imul(hVal, 16777619);
     }
 
-    const cells = 21;
-    const cellSize = 6;
-    const startX = Math.floor((w - cells * cellSize) / 2);
-    const startY = Math.floor((h - cells * cellSize) / 2) + 4;
+    const cols = 21;
+    const rows = 21;
+    const cell = 6;
+    const ox = Math.floor((w - cols * cell) / 2);
+    const oy = Math.floor((h - rows * cell) / 2) + 4;
 
-    ctx.fillStyle = "#2d0b19";
-    for (let r = 0; r < cells; r++) {
-      for (let c = 0; c < cells; c++) {
-        // مربعا تحديد في الزاويتين العلويتين للمسح
-        const isTopLeftFinder = r < 5 && c < 5 && (r === 0 || r === 4 || c === 0 || c === 4 || (r >= 1 && r <= 3 && c >= 1 && c <= 3));
-        const isTopRightFinder = r < 5 && c >= cells - 5 && (r === 0 || r === 4 || c === cells - 5 || c === cells - 1 || (r >= 1 && r <= 3 && c >= cells - 4 && c <= cells - 2));
-
-        let fillCell = false;
-        if (isTopLeftFinder || isTopRightFinder) {
-          fillCell = true;
-        } else {
-          const seedVal = ((hash ^ (r * 73856093) ^ (c * 19349663) ^ (textPayload.length * 83492791)) >>> 0);
-          fillCell = (seedVal % 3 === 0);
-        }
-
-        if (fillCell) {
-          ctx.fillRect(startX + c * cellSize, startY + r * cellSize, cellSize - 1, cellSize - 1);
+    ctx.fillStyle = "#240a14";
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const finderL = r < 5 && c < 5 && (r === 0 || r === 4 || c === 0 || c === 4 || (r >= 1 && r <= 3 && c >= 1 && c <= 3));
+        const finderR = r < 5 && c >= cols - 5 && (r === 0 || r === 4 || c === cols - 5 || c === cols - 1 || (r >= 1 && r <= 3 && c >= cols - 4 && c <= cols - 2));
+        const mix = ((hVal ^ (r * 374761393) ^ (c * 668265263) ^ (text.length * 1274126177)) >>> 0);
+        if (finderL || finderR || (mix % 3 === 0)) {
+          ctx.fillRect(ox + c * cell, oy + r * cell, cell - 1, cell - 1);
         }
       }
     }
-
     ctx.restore();
   }
 
-  function saveAndBuildGift() {
-    const errEl = document.getElementById("sender-err");
-    errEl.style.display = "none";
+  function saveGiftConfig() {
+    const err = document.getElementById("s-err");
+    err.style.display = "none";
 
-    const pass = document.getElementById("f-password").value.trim();
+    const pass = document.getElementById("s-pass").value.trim();
     if (!pass) {
-      errEl.textContent = "يرجى وضع الباسورد في الخانة الأولى أولاً.";
-      errEl.style.display = "block";
+      err.textContent = "يرجى إدخال الباسورد أولاً.";
+      err.style.display = "block";
       return;
     }
 
     for (let i = 0; i < 5; i++) {
-      const noteInput = document.getElementById(`p-note-${i}`);
-      if (noteInput) giftData.photos[i].note = noteInput.value.trim();
+      const inp = document.getElementById(`prev-note-${i}`);
+      if (inp) model.photos[i].note = inp.value.trim();
     }
 
-    giftData.password = pass;
-    giftData.from = document.getElementById("f-from").value.trim();
-    giftData.to = document.getElementById("f-to").value.trim();
-    giftData.message = document.getElementById("f-message").value;
-    giftData.lang = document.getElementById("f-lang").value;
-    giftData.greeting = document.getElementById("f-greeting").value.trim();
-    giftData.songUrl = document.getElementById("f-song").value.trim();
+    model.password = pass;
+    model.from = document.getElementById("s-from").value.trim();
+    model.to = document.getElementById("s-to").value.trim();
+    model.notes = [
+      document.getElementById("s-note-1").value.trim(),
+      document.getElementById("s-note-2").value.trim(),
+      document.getElementById("s-note-3").value.trim()
+    ];
+    model.message = document.getElementById("s-msg").value;
+    model.lang = document.getElementById("s-lang").value;
+    model.greeting = document.getElementById("s-greeting").value.trim();
+    model.songTitle = document.getElementById("s-song-title").value.trim();
+    model.songUrl = document.getElementById("s-song-url").value.trim();
 
     try {
-      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(giftData));
+      localStorage.setItem(DRAFT_STORAGE, JSON.stringify(model));
     } catch {}
 
-    const encoded = encodePayload(giftData);
+    const encoded = toBase64Url(model);
     const shareUrl = `${window.location.origin}${window.location.pathname}#gift=${encoded}`;
 
-    document.getElementById("out-link").value = shareUrl;
-    drawHeartQR(document.getElementById("heart-qr-canvas"), shareUrl);
-    document.getElementById("result-panel").classList.add("show");
+    document.getElementById("out-url").value = shareUrl;
+    drawHeartShapeQR(document.getElementById("heart-qr"), shareUrl);
+    document.getElementById("output-box").classList.add("show");
   }
 
-  function copyGiftLink() {
-    const inp = document.getElementById("out-link");
+  function copyOutUrl() {
+    const inp = document.getElementById("out-url");
     inp.select();
     inp.setSelectionRange(0, 99999);
     navigator.clipboard?.writeText(inp.value).catch(() => {});
     alert("تم نسخ الرابط!");
   }
 
-  function openSenderView() {
-    document.getElementById("receiver-auth").classList.remove("active");
-    document.getElementById("envelope-stage").classList.remove("active");
-    document.getElementById("recipient-main").classList.remove("active");
-    document.getElementById("side-roses-right").classList.remove("visible");
-    document.getElementById("side-roses-left").classList.remove("visible");
-    document.getElementById("edit-return-btn").classList.remove("show");
-    document.getElementById("sender-view").classList.add("active");
+  function switchToSender() {
+    document.getElementById("lock-overlay").classList.remove("active");
+    document.getElementById("envelope-screen").classList.remove("active");
+    document.getElementById("recipient-view").classList.remove("active");
+    document.getElementById("side-strip-right").classList.remove("active");
+    document.getElementById("side-strip-left").classList.remove("active");
+    document.getElementById("back-edit-btn").classList.remove("show");
+    document.getElementById("hidden-media-host").innerHTML = "";
+    audioNode = null;
 
-    document.getElementById("f-password").value = giftData.password || "";
-    document.getElementById("f-from").value = giftData.from || "";
-    document.getElementById("f-to").value = giftData.to || "";
-    document.getElementById("f-message").value = giftData.message || "";
-    document.getElementById("f-lang").value = giftData.lang || "auto";
-    document.getElementById("f-greeting").value = giftData.greeting || "";
-    document.getElementById("f-song").value = giftData.songUrl || "";
-    renderFivePhotoInputs();
+    document.getElementById("sender-view").classList.add("active");
+    applyColorPair(model.bgColor, model.accentColor);
+    document.getElementById("s-pass").value = model.password || "";
+    document.getElementById("s-from").value = model.from || "";
+    document.getElementById("s-to").value = model.to || "";
+    document.getElementById("s-note-1").value = model.notes?.[0] || "";
+    document.getElementById("s-note-2").value = model.notes?.[1] || "";
+    document.getElementById("s-note-3").value = model.notes?.[2] || "";
+    document.getElementById("s-msg").value = model.message || "";
+    document.getElementById("s-lang").value = model.lang || "auto";
+    document.getElementById("s-greeting").value = model.greeting || "";
+    document.getElementById("s-song-title").value = model.songTitle || "";
+    document.getElementById("s-song-url").value = model.songUrl || "";
+    renderPhotoInputs();
   }
 
-  function checkReceiverPassword() {
-    const entered = document.getElementById("auth-pass-input").value.trim();
-    const err = document.getElementById("auth-err");
-    if (entered === (giftData.password || "")) {
+  function verifyPassword() {
+    const val = document.getElementById("lock-input").value.trim();
+    const err = document.getElementById("lock-err");
+    if (val === (model.password || "")) {
       err.style.display = "none";
-      document.getElementById("receiver-auth").classList.remove("active");
-      document.getElementById("envelope-stage").classList.add("active");
-      document.getElementById("env-box").classList.remove("open");
+      document.getElementById("lock-overlay").classList.remove("active");
+      document.getElementById("envelope-screen").classList.add("active");
+      document.getElementById("envelope-unit").classList.remove("open");
     } else {
       err.style.display = "block";
     }
   }
 
-  document.getElementById("auth-pass-input").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") checkReceiverPassword();
+  document.getElementById("lock-input").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") verifyPassword();
   });
 
-  // الورد يملأ الشاشة كلها ثم ينزل للأسفل
-  const roseCanvas = document.getElementById("rose-curtain-canvas");
-  const rCtx = roseCanvas.getContext("2d");
-  let roseAnim = null;
-  const rosePool = ["🌹", "🌸", "🌺", "🌷"];
+  // رسم وردة واقعية ببتلات متدرجة على Canvas
+  function drawRealisticRose(ctx, x, y, radius, rot, petalColor, coreColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
 
-  function resizeRoseCanvas() {
-    roseCanvas.width = window.innerWidth;
-    roseCanvas.height = window.innerHeight;
-  }
-  window.addEventListener("resize", resizeRoseCanvas);
-  resizeRoseCanvas();
+    const layers = [
+      { count: 7, dist: radius * 0.62, r: radius * 0.48, alpha: 0.92 },
+      { count: 5, dist: radius * 0.34, r: radius * 0.38, alpha: 0.96 }
+    ];
 
-  function triggerFullScreenRosesThenFall() {
-    if (roseAnim) cancelAnimationFrame(roseAnim);
-    const total = Math.min(280, Math.floor((roseCanvas.width * roseCanvas.height) / 3400) + 130);
-    const particles = [];
-
-    for (let i = 0; i < total; i++) {
-      particles.push({
-        x: roseCanvas.width / 2 + (Math.random() - 0.5) * 70,
-        y: roseCanvas.height / 2 + (Math.random() - 0.5) * 70,
-        tx: Math.random() * roseCanvas.width,
-        ty: Math.random() * roseCanvas.height,
-        fallVy: 1.6 + Math.random() * 1.6,
-        sway: Math.random() * Math.PI * 2,
-        size: 24 + Math.random() * 18,
-        emoji: rosePool[i % rosePool.length],
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.04
-      });
+    for (const layer of layers) {
+      for (let i = 0; i < layer.count; i++) {
+        const a = (i * Math.PI * 2) / layer.count;
+        const px = Math.cos(a) * layer.dist;
+        const py = Math.sin(a) * layer.dist;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.globalAlpha = layer.alpha;
+        ctx.fillStyle = petalColor;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, layer.r, layer.r * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,0.08)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
-    const tStart = performance.now();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = coreColor;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // رسم ورود جانبية ثابتة على الحافتين في صفحة المستقبل
+  function drawSideFloralStrips() {
+    ["side-strip-right", "side-strip-left"].forEach((id) => {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      const step = 76;
+      for (let y = 38; y < c.height; y += step) {
+        drawRealisticRose(ctx, c.width / 2, y, 13, (y / 50), model.accentColor, "#6e1536");
+      }
+    });
+  }
+
+  // حركة الورد المنظمة: تغطي الشاشة كاملة ثم تنزل للأسفل بسرعة وسلاسة
+  const curtainCanvas = document.getElementById("floral-curtain");
+  const fCtx = curtainCanvas.getContext("2d");
+  let curtainRaf = null;
+
+  function resizeCurtain() {
+    curtainCanvas.width = window.innerWidth;
+    curtainCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCurtain);
+  resizeCurtain();
+
+  function playOrganizedRoseSweep() {
+    if (curtainRaf) cancelAnimationFrame(curtainRaf);
+
+    const spacing = 54;
+    const cols = Math.ceil(curtainCanvas.width / spacing) + 1;
+    const rows = Math.ceil(curtainCanvas.height / spacing) + 1;
+    const roses = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        // شبكة منظمة مع انحراف بسيط محسوب دون فوضى عشوائية
+        const jitterX = ((r + c) % 2 === 0 ? 7 : -7);
+        const jitterY = ((r * 3 + c) % 2 === 0 ? 5 : -5);
+        const homeX = c * spacing + jitterX;
+        const homeY = r * spacing + jitterY;
+
+        roses.push({
+          x: curtainCanvas.width / 2,
+          y: curtainCanvas.height / 2,
+          homeX,
+          homeY,
+          fallSpeed: 6.2 + (c % 3) * 0.9, // نزول سريع وسلس
+          size: 24,
+          rot: (r * 0.4 + c * 0.25),
+          vRot: ((r + c) % 2 === 0 ? 0.03 : -0.03)
+        });
+      }
+    }
+
+    const startTime = performance.now();
+
     function step(now) {
-      const dt = now - tStart;
-      rCtx.clearRect(0, 0, roseCanvas.width, roseCanvas.height);
-      let active = 0;
+      const elapsed = now - startTime;
+      fCtx.clearRect(0, 0, curtainCanvas.width, curtainCanvas.height);
+      let visibleCount = 0;
 
-      for (const p of particles) {
-        if (dt < 550) {
-          p.x += (p.tx - p.x) * 0.15;
-          p.y += (p.ty - p.y) * 0.15;
+      for (const item of roses) {
+        if (elapsed < 340) {
+          // انتشار منظم وسريع ليغطي الشاشة بالكامل
+          item.x += (item.homeX - item.x) * 0.24;
+          item.y += (item.homeY - item.y) * 0.24;
         } else {
-          p.sway += 0.035;
-          p.x += Math.sin(p.sway) * 0.8;
-          p.y += p.fallVy;
+          // نزول سلس وسريع للأسفل ليكشف ما وراءه
+          item.y += item.fallSpeed;
+          item.x += Math.sin(item.y * 0.025 + item.homeX) * 0.55;
         }
-        p.rot += p.vRot;
+        item.rot += item.vRot;
 
-        if (p.y < roseCanvas.height + 60) {
-          active++;
-          rCtx.save();
-          rCtx.translate(p.x, p.y);
-          rCtx.rotate(p.rot);
-          rCtx.font = `${p.size}px serif`;
-          rCtx.textAlign = "center";
-          rCtx.textBaseline = "middle";
-          rCtx.fillText(p.emoji, 0, 0);
-          rCtx.restore();
+        if (item.y < curtainCanvas.height + 45) {
+          visibleCount++;
+          drawRealisticRose(fCtx, item.x, item.y, item.size, item.rot, model.accentColor, "#5c112d");
         }
       }
 
-      if (active > 0) {
-        roseAnim = requestAnimationFrame(step);
+      if (visibleCount > 0) {
+        curtainRaf = requestAnimationFrame(step);
       } else {
-        rCtx.clearRect(0, 0, roseCanvas.width, roseCanvas.height);
+        fCtx.clearRect(0, 0, curtainCanvas.width, curtainCanvas.height);
       }
     }
 
-    roseAnim = requestAnimationFrame(step);
+    curtainRaf = requestAnimationFrame(step);
   }
 
-  function extractYouTubeId(url) {
+  function extractYtId(url) {
     if (!url) return "";
     const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   }
 
-  function mountSongInTopBox(songUrl) {
-    const frame = document.getElementById("song-player-frame");
-    const btn = document.getElementById("toggle-play-btn");
-    directAudioEl = null;
-    isPlayingSong = true;
-    btn.textContent = "توقف";
+  function setupTopCassette(attemptAutoplay) {
+    const titleEl = document.getElementById("cassette-title");
+    const btnEl = document.getElementById("cassette-btn");
+    const host = document.getElementById("hidden-media-host");
+    host.innerHTML = "";
+    audioNode = null;
 
-    const cleanUrl = (songUrl || "").trim();
-    const ytId = extractYouTubeId(cleanUrl);
+    const cleanTitle = (model.songTitle || "").trim() || "مقطع صوتي";
+    titleEl.textContent = cleanTitle;
+
+    const cleanUrl = (model.songUrl || "").trim();
+    const ytId = extractYtId(cleanUrl);
+
+    if (!cleanUrl) {
+      songActive = false;
+      btnEl.textContent = "انطلاق";
+      setReelsSpinning(false);
+      return;
+    }
 
     if (ytId) {
-      frame.innerHTML = `<iframe id="yt-song-iframe" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-      btn.style.display = "inline-block";
-    } else if (cleanUrl) {
-      frame.innerHTML = `<audio id="direct-song-audio" src="${escapeAttr(cleanUrl)}" controls autoplay loop></audio>`;
-      directAudioEl = document.getElementById("direct-song-audio");
-      directAudioEl.play().catch(() => {});
-      btn.style.display = "inline-block";
+      host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=${attemptAutoplay ? 1 : 0}&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
+      songActive = Boolean(attemptAutoplay);
+      btnEl.textContent = songActive ? "توقف" : "انطلاق";
+      setReelsSpinning(songActive);
     } else {
-      frame.innerHTML = `<div class="song-empty-note">لم يقم المُرسِل بإضافة رابط أغنية</div>`;
-      btn.style.display = "none";
+      host.innerHTML = `<audio id="audio-hidden-el" src="${escHtmlAttr(cleanUrl)}" loop></audio>`;
+      audioNode = document.getElementById("audio-hidden-el");
+      if (attemptAutoplay) {
+        audioNode.play().then(() => {
+          songActive = true;
+          btnEl.textContent = "توقف";
+          setReelsSpinning(true);
+        }).catch(() => {
+          songActive = false;
+          btnEl.textContent = "انطلاق";
+          setReelsSpinning(false);
+        });
+      } else {
+        songActive = false;
+        btnEl.textContent = "انطلاق";
+        setReelsSpinning(false);
+      }
     }
   }
 
-  function toggleSongPlayback() {
-    const btn = document.getElementById("toggle-play-btn");
-    const ytIframe = document.getElementById("yt-song-iframe");
+  function setReelsSpinning(spin) {
+    document.getElementById("reel-l").classList.toggle("spinning", spin);
+    document.getElementById("reel-r").classList.toggle("spinning", spin);
+  }
 
-    if (directAudioEl) {
-      if (directAudioEl.paused) {
-        directAudioEl.play().catch(() => {});
-        btn.textContent = "توقف";
+  function toggleCassette() {
+    const cleanUrl = (model.songUrl || "").trim();
+    if (!cleanUrl) return;
+    const btnEl = document.getElementById("cassette-btn");
+
+    if (audioNode) {
+      if (audioNode.paused) {
+        audioNode.play().catch(() => {});
+        songActive = true;
+        btnEl.textContent = "توقف";
+        setReelsSpinning(true);
       } else {
-        directAudioEl.pause();
-        btn.textContent = "استمرار";
+        audioNode.pause();
+        songActive = false;
+        btnEl.textContent = "انطلاق";
+        setReelsSpinning(false);
       }
       return;
     }
 
-    if (ytIframe) {
-      const ytId = extractYouTubeId(giftData.songUrl);
-      if (isPlayingSong) {
-        ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=0`;
-        isPlayingSong = false;
-        btn.textContent = "استمرار";
+    const ytId = extractYtId(cleanUrl);
+    const host = document.getElementById("hidden-media-host");
+    if (ytId) {
+      if (songActive) {
+        host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=0" allow="autoplay"></iframe>`;
+        songActive = false;
+        btnEl.textContent = "انطلاق";
+        setReelsSpinning(false);
       } else {
-        ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}`;
-        isPlayingSong = true;
-        btn.textContent = "توقف";
+        host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
+        songActive = true;
+        btnEl.textContent = "توقف";
+        setReelsSpinning(true);
       }
     }
   }
 
-  function applyMessageDirection(textEl, langMode) {
-    if (langMode === "fr" || langMode === "en") {
-      textEl.dir = "ltr";
-      textEl.style.textAlign = "left";
-    } else if (langMode === "ar") {
-      textEl.dir = "rtl";
-      textEl.style.textAlign = "right";
+  function applyTextDirection(el, mode, text) {
+    if (mode === "fr" || mode === "en") {
+      el.dir = "ltr";
+      el.style.textAlign = "left";
+    } else if (mode === "ar") {
+      el.dir = "rtl";
+      el.style.textAlign = "right";
     } else {
-      const hasLatin = /[A-Za-zÀ-ÿ]/.test(textEl.textContent || "");
-      const hasArabic = /[\u0600-\u06FF]/.test(textEl.textContent || "");
-      if (hasLatin && !hasArabic) {
-        textEl.dir = "ltr";
-        textEl.style.textAlign = "left";
+      const hasLatin = /[A-Za-zÀ-ÿ]/.test(text || "");
+      const hasAr = /[\u0600-\u06FF]/.test(text || "");
+      if (hasLatin && !hasAr) {
+        el.dir = "ltr";
+        el.style.textAlign = "left";
       } else {
-        textEl.dir = "rtl";
-        textEl.style.textAlign = "right";
+        el.dir = "rtl";
+        el.style.textAlign = "right";
       }
     }
   }
 
-  function renderRecipientPageContent() {
-    // 1. الأغنية في الأعلى
-    mountSongInTopBox(giftData.songUrl);
+  function buildRecipientContent() {
+    // 1. الكاسيت في الأعلى
+    setupTopCassette(true);
 
-    // 2. الصور الخمس وملاحظاتها
-    const gallery = document.getElementById("photos-gallery");
-    gallery.innerHTML = "";
-    (giftData.photos || []).forEach((p, idx) => {
-      if (!p || (!p.img && !p.note)) return;
-      const card = document.createElement("div");
-      card.className = "gallery-card";
-      card.innerHTML = `
-        ${p.img ? `<img src="${p.img}" alt="صورة ${idx + 1}">` : ""}
-        ${p.note ? `<div class="gallery-note">${p.note}</div>` : ""}
-      `;
-      gallery.appendChild(card);
+    // 2. الملاحظات الأولى والثانية والثالثة
+    const notesBox = document.getElementById("top-notes-list");
+    notesBox.innerHTML = "";
+    (model.notes || []).forEach((n) => {
+      if (!n) return;
+      const item = document.createElement("div");
+      item.className = "top-note-item";
+      item.textContent = n;
+      notesBox.appendChild(item);
     });
 
-    // 3. الرسالة مع من فلان إلى فلان وفي آخرها مع تحيات المرسل
-    const fromLabel = giftData.from ? giftData.from : "المرسل";
-    const toLabel = giftData.to ? giftData.to : "المستقبل";
-    document.getElementById("letter-parties-line").textContent = `من: ${fromLabel}  —  إلى: ${toLabel}`;
+    // 3. الصور وملاحظاتها
+    const photosBox = document.getElementById("recipient-photos");
+    photosBox.innerHTML = "";
+    (model.photos || []).forEach((p, i) => {
+      if (!p || (!p.img && !p.note)) return;
+      const card = document.createElement("div");
+      card.className = "recipient-photo-card";
+      card.innerHTML = `
+        ${p.img ? `<img src="${p.img}" alt="صورة ${i + 1}">` : ""}
+        ${p.note ? `<div class="recipient-photo-note">${p.note}</div>` : ""}
+      `;
+      photosBox.appendChild(card);
+    });
 
-    const msgEl = document.getElementById("letter-full-text");
-    msgEl.textContent = giftData.message || "";
-    applyMessageDirection(msgEl, giftData.lang);
+    // تجهيز بطاقة الرسالة لتظهر عند الضغط على الظرف الصغير في الأسفل
+    document.getElementById("revealed-letter-card").classList.remove("open");
+    const fromTxt = model.from || "المرسل";
+    const toTxt = model.to || "المستقبل";
+    document.getElementById("revealed-parties").textContent = `من: ${fromTxt}  —  إلى: ${toTxt}`;
 
-    const signEl = document.getElementById("letter-signoff");
-    const greetingText = giftData.greeting || `مع تحيات ${fromLabel}`;
-    signEl.textContent = greetingText;
+    const bodyEl = document.getElementById("revealed-body");
+    bodyEl.textContent = model.message || "";
+    applyTextDirection(bodyEl, model.lang, model.message);
+
+    document.getElementById("revealed-signoff").textContent = model.greeting || `مع تحيات ${fromTxt}`;
   }
 
-  function openGiftEnvelope() {
-    const env = document.getElementById("env-box");
+  function revealFinalLetter() {
+    const card = document.getElementById("revealed-letter-card");
+    card.classList.add("open");
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function openEnvelopeAndReleaseRoses() {
+    const env = document.getElementById("envelope-unit");
     if (env.classList.contains("open")) return;
     env.classList.add("open");
 
-    triggerFullScreenRosesThenFall();
+    playOrganizedRoseSweep();
 
     setTimeout(() => {
-      document.getElementById("envelope-stage").classList.remove("active");
-      renderRecipientPageContent();
-      document.getElementById("recipient-main").classList.add("active");
-      document.getElementById("side-roses-right").classList.add("visible");
-      document.getElementById("side-roses-left").classList.add("visible");
-      document.getElementById("edit-return-btn").classList.add("show");
-    }, 650);
+      document.getElementById("envelope-screen").classList.remove("active");
+      buildRecipientContent();
+      document.getElementById("recipient-view").classList.add("active");
+      document.getElementById("side-strip-right").classList.add("active");
+      document.getElementById("side-strip-left").classList.add("active");
+      document.getElementById("back-edit-btn").classList.add("show");
+      drawSideFloralStrips();
+    }, 450);
   }
 
-  function init() {
+  function boot() {
     const hash = window.location.hash || "";
     if (hash.startsWith("#gift=")) {
-      const parsed = decodePayload(hash.slice(6));
+      const parsed = fromBase64Url(hash.slice(6));
       if (parsed && typeof parsed.password === "string") {
-        giftData = {
-          ...giftData,
+        model = {
+          ...model,
           ...parsed,
-          photos: Array.isArray(parsed.photos) ? parsed.photos.slice(0, 5) : giftData.photos
+          notes: Array.isArray(parsed.notes) ? parsed.notes.slice(0, 3) : ["", "", ""],
+          photos: Array.isArray(parsed.photos) ? parsed.photos.slice(0, 5) : model.photos
         };
-        while (giftData.photos.length < 5) giftData.photos.push({ img: "", note: "" });
-        document.getElementById("receiver-auth").classList.add("active");
+        while (model.notes.length < 3) model.notes.push("");
+        while (model.photos.length < 5) model.photos.push({ img: "", note: "" });
+        applyColorPair(model.bgColor, model.accentColor);
+        document.getElementById("lock-overlay").classList.add("active");
         return;
       }
     }
 
     try {
-      const saved = localStorage.getItem(STORAGE_DRAFT_KEY);
+      const saved = localStorage.getItem(DRAFT_STORAGE);
       if (saved) {
-        const parsedDraft = JSON.parse(saved);
-        giftData = {
-          ...giftData,
-          ...parsedDraft,
-          photos: Array.isArray(parsedDraft.photos) ? parsedDraft.photos.slice(0, 5) : giftData.photos
+        const d = JSON.parse(saved);
+        model = {
+          ...model,
+          ...d,
+          notes: Array.isArray(d.notes) ? d.notes.slice(0, 3) : ["", "", ""],
+          photos: Array.isArray(d.photos) ? d.photos.slice(0, 5) : model.photos
         };
-        while (giftData.photos.length < 5) giftData.photos.push({ img: "", note: "" });
+        while (model.notes.length < 3) model.notes.push("");
+        while (model.photos.length < 5) model.photos.push({ img: "", note: "" });
       }
     } catch {}
 
-    openSenderView();
+    switchToSender();
   }
 
-  init();
+  boot();
 </script>
 </body>
 </html>
