@@ -29,7 +29,7 @@
     overflow-x: hidden;
   }
 
-  /* ورود جانبية هادئة داخل صفحة المستقبل */
+  /* ورود جانبية واقعية داخل صفحة المستقبل */
   .side-floral-strip {
     position: fixed;
     top: 0;
@@ -141,7 +141,7 @@
     line-height: 1.75;
   }
 
-  /* تخصيص الألوان */
+  /* تخصيص الألوان (لونين) */
   .palette-presets {
     display: flex;
     gap: 8px;
@@ -1161,7 +1161,6 @@
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        // شبكة منظمة مع انحراف بسيط محسوب دون فوضى عشوائية
         const jitterX = ((r + c) % 2 === 0 ? 7 : -7);
         const jitterY = ((r * 3 + c) % 2 === 0 ? 5 : -5);
         const homeX = c * spacing + jitterX;
@@ -1172,7 +1171,7 @@
           y: curtainCanvas.height / 2,
           homeX,
           homeY,
-          fallSpeed: 6.2 + (c % 3) * 0.9, // نزول سريع وسلس
+          fallSpeed: 6.2 + (c % 3) * 0.9,
           size: 24,
           rot: (r * 0.4 + c * 0.25),
           vRot: ((r + c) % 2 === 0 ? 0.03 : -0.03)
@@ -1189,11 +1188,9 @@
 
       for (const item of roses) {
         if (elapsed < 340) {
-          // انتشار منظم وسريع ليغطي الشاشة بالكامل
           item.x += (item.homeX - item.x) * 0.24;
           item.y += (item.homeY - item.y) * 0.24;
         } else {
-          // نزول سلس وسريع للأسفل ليكشف ما وراءه
           item.y += item.fallSpeed;
           item.x += Math.sin(item.y * 0.025 + item.homeX) * 0.55;
         }
@@ -1330,10 +1327,8 @@
   }
 
   function buildRecipientContent() {
-    // 1. الكاسيت في الأعلى
     setupTopCassette(true);
 
-    // 2. الملاحظات الأولى والثانية والثالثة
     const notesBox = document.getElementById("top-notes-list");
     notesBox.innerHTML = "";
     (model.notes || []).forEach((n) => {
@@ -1344,7 +1339,6 @@
       notesBox.appendChild(item);
     });
 
-    // 3. الصور وملاحظاتها
     const photosBox = document.getElementById("recipient-photos");
     photosBox.innerHTML = "";
     (model.photos || []).forEach((p, i) => {
@@ -1358,7 +1352,6 @@
       photosBox.appendChild(card);
     });
 
-    // تجهيز بطاقة الرسالة لتظهر عند الضغط على الظرف الصغير في الأسفل
     document.getElementById("revealed-letter-card").classList.remove("open");
     const fromTxt = model.from || "المرسل";
     const toTxt = model.to || "المستقبل";
