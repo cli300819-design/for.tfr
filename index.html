@@ -33,8 +33,6 @@
   .side-floral-strip {
     position: fixed;
     top: 0;
-    left: auto;
-    right: auto;
     width: 34px;
     height: 100vh;
     pointer-events: none;
@@ -55,14 +53,14 @@
   }
 
   /* ==================== 1. صفحة المرسل ==================== */
-  #sender-page {
+  #sender-view {
     max-width: 720px;
     margin: 0 auto;
     padding: 26px 16px 80px;
     display: none;
   }
 
-  #sender-page.active {
+  #sender-view.active {
     display: block;
   }
 
@@ -832,7 +830,7 @@
   </main>
 
 <script>
-  const DRAFT_STORAGE = "gift_custom_studio_v5";
+  const DRAFT_STORAGE = "gift_custom_studio_v6";
 
   let model = {
     bgColor: "#ffe6ef",
