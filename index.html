@@ -562,17 +562,6 @@
   }
 
   /* إطار الملاحظات العشوائية المائلة مع الحفاظ على الترتيب 1 ثم 2 ثم 3 */
-  .scattered-notes-frame {
-    background: rgba(255, 255, 255, 0.45);
-    border: 1.5px dashed var(--theme-accent);
-    border-radius: 22px;
-    padding: 20px 16px;
-    margin-bottom: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
   .scattered-note-card {
     background: var(--theme-surface);
     border: 1.5px solid var(--theme-border);
@@ -608,7 +597,7 @@
   .recipient-photos {
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 30px;
     margin-bottom: 34px;
   }
 
@@ -1026,8 +1015,6 @@
       </div>
     </section>
 
-    <!-- الملاحظات الأولى والثانية والثالثة داخل إطار بتوزيع عشوائي مائل -->
-    <section class="scattered-notes-frame" id="top-notes-list"></section>
 
     <!-- الصور بإطار ذهبي منقش وتوزيع عشوائي متفرق -->
     <section class="recipient-photos" id="recipient-photos"></section>
@@ -1924,25 +1911,24 @@
   function buildRecipientContent() {
     setupTopCassette(true);
 
-    const notesBox = document.getElementById("top-notes-list");
-    notesBox.innerHTML = "";
-    let anyNote = false;
+    const photosBox = document.getElementById("recipient-photos");
+    photosBox.innerHTML = "";
+
+    // بطاقات الملاحظات (كل ملاحظة مستقلة وليست في إطار واحد)
+    const noteEls = [];
     (model.noteConfigs || []).forEach((cfg, idx) => {
       if (!cfg || !cfg.text) return;
-      anyNote = true;
       const layout = resolveNoteLayout(cfg, idx);
       const item = document.createElement("div");
       item.className = `scattered-note-card ${layout.posClass}`;
       item.style.transform = `rotate(${layout.deg.toFixed(1)}deg)`;
       item.textContent = cfg.text;
-      notesBox.appendChild(item);
+      noteEls.push(item);
     });
-    notesBox.style.display = anyNote ? "flex" : "none";
 
-    const photosBox = document.getElementById("recipient-photos");
-    photosBox.innerHTML = "";
+    // الصور بإطار ذهبي
     const photoPosPool = ["p-right", "p-left", "p-center", "p-right", "p-left"];
-
+    const photoEls = [];
     (model.photos || []).forEach((p, i) => {
       if (!p || (!p.img && !p.note)) return;
       const posClass = photoPosPool[i % photoPosPool.length];
@@ -1957,8 +1943,24 @@
           ${p.note ? `<div class="recipient-photo-note">${p.note}</div>` : ""}
         </div>
       `;
-      photosBox.appendChild(wrap);
+      photoEls.push(wrap);
     });
+
+    // توزيع الملاحظات بين الصور مع بقاء الترتيب 1 ثم 2 ثم 3:
+    // الأولى قبل الصور، الثانية في المنتصف، الثالثة بعد الصور
+    const N = photoEls.length;
+    const slots = [0, Math.ceil(N / 2), N];
+    const sequence = [];
+    let nextNote = 0;
+    for (let i = 0; i <= N; i++) {
+      while (nextNote < noteEls.length && (slots[nextNote] ?? N) === i) {
+        sequence.push(noteEls[nextNote]);
+        nextNote++;
+      }
+      if (i < N) sequence.push(photoEls[i]);
+    }
+    while (nextNote < noteEls.length) sequence.push(noteEls[nextNote++]);
+    sequence.forEach((el) => photosBox.appendChild(el));
 
     bigLetterOpened = false;
     document.getElementById("big-letter-envelope").classList.remove("opened");
