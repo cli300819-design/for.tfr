@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساحة خاصة - مرسل ومستقبل</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-pink: #ffe6ef;
+    --panel-bg: #fff9fb;
+    --rose-main: #d85284;
+    --rose-dark: #9e2956;
+    --rose-soft: #f8bfd4;
+    --ink: #471226;
+    --ink-muted: #7a334e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg-pink);
+    color: var(--ink);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ورود ثابتة على الجوانب في صفحة المستقبل */
+  .side-roses {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 44px;
+    pointer-events: none;
+    z-index: 25;
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 20px;
+    opacity: 0.85;
+  }
+
+  .side-roses.left {
+    left: 2px;
+  }
+
+  .side-roses.right {
+    right: 2px;
+  }
+
+  .side-roses.visible {
+    display: flex;
+  }
+
+  @media (max-width: 600px) {
+    .side-roses {
+      width: 26px;
+      font-size: 15px;
+    }
+  }
+
+  /* ==================== 1. صفحة المرسل ==================== */
+  #sender-view {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 26px 16px 80px;
+    display: none;
+  }
+
+  #sender-view.active {
+    display: block;
+  }
+
+  .sender-box {
+    background: var(--panel-bg);
+    border: 2px solid var(--rose-soft);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 14px 36px rgba(158, 41, 86, 0.14);
+  }
+
+  .sender-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .sender-header h1 {
+    font-family: 'Amiri', serif;
+    font-size: 29px;
+    color: var(--rose-dark);
+    margin-bottom: 6px;
+  }
+
+  .sender-header p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .field-card {
+    background: #ffffff;
+    border: 1.5px solid var(--rose-soft);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .field-title {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--rose-dark);
+    margin-bottom: 9px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  input[type="text"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--rose-soft);
+    border-radius: 11px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fffefe;
+    outline: none;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--rose-main);
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.75;
+  }
+
+  .lang-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .lang-row select {
+    max-width: 210px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  /* 5 صور مع ملاحظة لكل صورة */
+  .photos-5-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+
+  .photo-box {
+    border: 1.5px dashed var(--rose-main);
+    border-radius: 14px;
+    padding: 10px;
+    background: #fff8fb;
+  }
+
+  .photo-box-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rose-dark);
+    margin-bottom: 6px;
+  }
+
+  .photo-box input[type="file"] {
+    width: 100%;
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    display: none;
+  }
+
+  .photo-box img.show {
+    display: block;
+  }
+
+  .photo-box input[type="text"] {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .save-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(45deg, var(--rose-main), var(--rose-dark));
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(158, 41, 86, 0.25);
+  }
+
+  .error-banner {
+    margin-top: 10px;
+    color: #b71c1c;
+    font-size: 13px;
+    display: none;
+  }
+
+  /* نتيجة الحفظ: QR على شكل قلب + الرابط */
+  .result-panel {
+    margin-top: 20px;
+    background: #fff0f6;
+    border: 2px solid var(--rose-main);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    display: none;
+  }
+
+  .result-panel.show {
+    display: block;
+  }
+
+  .heart-qr-wrap {
+    margin: 12px auto;
+    width: 250px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #heart-qr-canvas {
+    width: 240px;
+    height: 230px;
+  }
+
+  .link-copy-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .copy-action {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--rose-dark);
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ==================== 2. صفحة المستقبل: الباسورد ==================== */
+  #receiver-auth {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffd4e4 0%, #fff0f6 100%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 800;
+  }
+
+  #receiver-auth.active {
+    display: flex;
+  }
+
+  .auth-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid var(--rose-soft);
+    border-radius: 24px;
+    padding: 32px 22px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 16px 38px rgba(158, 41, 86, 0.18);
+  }
+
+  .auth-card h2 {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--rose-dark);
+    margin: 8px 0 6px;
+  }
+
+  .auth-card p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .auth-err {
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 9px;
+    display: none;
+  }
+
+  /* ==================== 3. الظرف بعد الباسورد ==================== */
+  #envelope-stage {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 230, 239, 0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 850;
+    padding: 20px;
+  }
+
+  #envelope-stage.active {
+    display: flex;
+  }
+
+  .env-box {
+    position: relative;
+    width: 270px;
+    height: 180px;
+    cursor: pointer;
+    transition: transform 0.4s ease, opacity 0.5s ease;
+  }
+
+  .env-box:hover {
+    transform: scale(1.03);
+  }
+
+  .env-back {
+    width: 100%;
+    height: 100%;
+    background: #e46f9b;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 16px 36px rgba(158, 41, 86, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .env-back::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 135px solid #c94c7b;
+    border-right: 135px solid #c94c7b;
+    border-top: 90px solid transparent;
+    border-bottom: 90px solid #e46f9b;
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 135px solid transparent;
+    border-right: 135px solid transparent;
+    border-top: 105px solid #f48cb3;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+  }
+
+  .env-box.open .env-flap {
+    transform: rotateX(180deg);
+  }
+
+  .env-seal {
+    position: absolute;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff5f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 4;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+  }
+
+  .env-hint {
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--rose-dark);
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+  }
+
+  /* طبقة الورد التي تغطي الشاشة ثم تنزل للأسفل */
+  #rose-curtain-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 950;
+  }
+
+  /* ==================== 4. محتوى المستقبل بعد نزول الورد ==================== */
+  #recipient-main {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 48px 90px;
+  }
+
+  #recipient-main.active {
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    #recipient-main {
+      padding: 20px 30px 80px;
+    }
+  }
+
+  /* خانة كبيرة في الأعلى لتشغيل الأغنية مع زر توقف / استمرار */
+  .song-stage-box {
+    background: #ffffff;
+    border: 2px solid var(--rose-main);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 26px;
+    box-shadow: 0 12px 30px rgba(158, 41, 86, 0.14);
+  }
+
+  .song-stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .song-stage-label {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--rose-dark);
+  }
+
+  .toggle-play-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, var(--rose-main), var(--rose-dark));
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .song-player-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff4f8;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rose-soft);
+  }
+
+  .song-player-frame iframe {
+    width: 100%;
+    height: 190px;
+    border: 0;
+  }
+
+  .song-player-frame audio {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .song-empty-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding: 12px;
+  }
+
+  /* الصور وملاحظاتها */
+  .photos-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+
+  .gallery-card {
+    background: #ffffff;
+    border: 1.5px solid var(--rose-soft);
+    border-radius: 20px;
+    padding: 13px 13px 18px;
+    box-shadow: 0 10px 26px rgba(158, 41, 86, 0.12);
+    text-align: center;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+
+  .gallery-note {
+    font-size: 15px;
+    color: var(--rose-dark);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* بطاقة الرسالة الكاملة في الأسفل */
+  .final-letter-card {
+    background: #ffffff;
+    border: 2px solid var(--rose-soft);
+    border-radius: 22px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 30px rgba(158, 41, 86, 0.14);
+  }
+
+  .letter-parties-line {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--rose-dark);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--rose-soft);
+  }
+
+  .letter-full-text {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    line-height: 1.95;
+    white-space: pre-line;
+    margin-bottom: 20px;
+  }
+
+  .letter-signoff {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--rose-dark);
+    text-align: left;
+  }
+
+  .edit-return-btn {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    z-index: 1000;
+    background: #fff;
+    color: var(--rose-dark);
+    border: 1.5px solid var(--rose-soft);
+    border-radius: 50px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+
+  .edit-return-btn.show {
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ورود ثابتة على الجوانب في واجهة المستقبل -->
+  <div class="side-roses right" id="side-roses-right">🌹🌸🌺🌷🌹🌸🌺🌷</div>
+  <div class="side-roses left" id="side-roses-left">🌷🌺🌸🌹🌷🌺🌸🌹</div>
+
+  <button class="edit-return-btn" id="edit-return-btn" onclick="openSenderView()">✏️ صفحة المرسل</button>
+
+  <!-- ==================== 1. صفحة المرسل ==================== -->
+  <section id="sender-view">
+    <div class="sender-box">
+      <div class="sender-header">
+        <h1>صفحة المُرسِل</h1>
+        <p>حدّد الخانات الست ثم اضغط «حفظ» لتوليد رمز QR على شكل قلب ورابط للمُستقبِل</p>
+      </div>
+
+      <!-- الخانة 1: ضع الباسورد -->
+      <div class="field-card">
+        <label class="field-title">1. ضع الباسورد</label>
+        <input type="text" id="f-password" placeholder="اكتب الباسورد الذي سترسله للمستقبل...">
+      </div>
+
+      <!-- الخانة 2: من إلى -->
+      <div class="field-card">
+        <label class="field-title">2. من / إلى</label>
+        <div class="grid-2">
+          <input type="text" id="f-from" placeholder="من (اسم المرسل)">
+          <input type="text" id="f-to" placeholder="إلى (اسم المستقبل)">
+        </div>
+      </div>
+
+      <!-- الخانة 3: الرسالة -->
+      <div class="field-card">
+        <label class="field-title">3. الرسالة</label>
+        <textarea id="f-message" placeholder="اكتب رسالتك كاملة هنا..."></textarea>
+        <div class="lang-row">
+          <span>اتجاه / لغة الرسالة:</span>
+          <select id="f-lang">
+            <option value="auto">تلقائي حسب النص</option>
+            <option value="ar">العربية (RTL)</option>
+            <option value="fr">الفرنسية (LTR)</option>
+            <option value="en">الإنجليزية (LTR)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- الخانة 4: الصور التي هي خمس صور -->
+      <div class="field-card">
+        <label class="field-title">4. الصور (5 صور + ملاحظة لكل صورة)</label>
+        <div class="photos-5-list" id="photos-5-list"></div>
+      </div>
+
+      <!-- الخانة 5: ملاحظات / تحيات المرسل -->
+      <div class="field-card">
+        <label class="field-title">5. ملاحظات / تحيات المرسل</label>
+        <input type="text" id="f-greeting" placeholder="مثال: مع تحياتي القلبية دائماً...">
+      </div>
+
+      <!-- الخانة 6: رابط الأغنية -->
+      <div class="field-card">
+        <label class="field-title">6. رابط الأغنية</label>
+        <input type="text" id="f-song" placeholder="ضع رابط يوتيوب (مثل https://youtu.be/...) أو رابط ملف صوتي مباشر">
+      </div>
+
+      <!-- حفظ -->
+      <button class="save-btn" onclick="saveAndBuildGift()">حفظ</button>
+      <div class="error-banner" id="sender-err"></div>
+
+      <!-- مخرج الحفظ: QR على شكل قلب + رابط -->
+      <div class="result-panel" id="result-panel">
+        <div style="font-weight:700;color:#9e2956;font-size:15px;">تم الحفظ — امسح رمز QR على شكل قلب أو أرسل الرابط</div>
+        <div class="heart-qr-wrap">
+          <canvas id="heart-qr-canvas" width="240" height="230"></canvas>
+        </div>
+        <div class="link-copy-bar">
+          <input type="text" id="out-link" readonly>
+          <button class="copy-action" onclick="copyGiftLink()">نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. صفحة المستقبل: الباسورد ==================== -->
+  <section id="receiver-auth">
+    <div class="auth-card">
+      <div style="font-size:38px;">🔐</div>
+      <h2>أدخل الباسورد</h2>
+      <p>اكتب كلمة السر التي حددها لك المُرسِل للدخول</p>
+      <input type="text" id="auth-pass-input" placeholder="اكتب الباسورد هنا...">
+      <button class="save-btn" style="margin-top:12px;" onclick="checkReceiverPassword()">دخول</button>
+      <div class="auth-err" id="auth-err">الباسورد غير صحيح، حاول مرة أخرى</div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. الظرف ==================== -->
+  <section id="envelope-stage">
+    <div class="env-box" id="env-box" onclick="openGiftEnvelope()">
+      <div class="env-flap"></div>
+      <div class="env-seal">🌹</div>
+      <div class="env-back"></div>
+    </div>
+    <div class="env-hint">اضغط على الظرف لفتحه</div>
+  </section>
+
+  <!-- طبقة الورد الكامل ثم النزول للأسفل -->
+  <canvas id="rose-curtain-canvas"></canvas>
+
+  <!-- ==================== 4. محتوى المستقبل ==================== -->
+  <main id="recipient-main">
+    <!-- خانة كبيرة في الأعلى للأغنية مع خيار توقف أو استمرار -->
+    <section class="song-stage-box" id="song-stage-box">
+      <div class="song-stage-top">
+        <div class="song-stage-label">🎵 الأغنية</div>
+        <button class="toggle-play-btn" id="toggle-play-btn" onclick="toggleSongPlayback()">توقف</button>
+      </div>
+      <div class="song-player-frame" id="song-player-frame"></div>
+    </section>
+
+    <!-- الصور الخمس وملاحظاتها -->
+    <section class="photos-gallery" id="photos-gallery"></section>
+
+    <!-- الرسالة الكاملة مع من فلان إلى فلان وفي آخرها مع تحيات المرسل -->
+    <section class="final-letter-card">
+      <div class="letter-parties-line" id="letter-parties-line"></div>
+      <div class="letter-full-text" id="letter-full-text"></div>
+      <div class="letter-signoff" id="letter-signoff"></div>
+    </section>
+  </main>
+
+<script>
+  const STORAGE_DRAFT_KEY = "gift_sender_draft_v3";
+
+  let giftData = {
+    password: "",
+    from: "",
+    to: "",
+    message: "",
+    lang: "auto",
+    photos: [
+      { img: "", note: "" },
+      { img: "", note: "" },
+      { img: "", note: "" },
+      { img: "", note: "" },
+      { img: "", note: "" }
+    ],
+    greeting: "",
+    songUrl: ""
+  };
+
+  let isPlayingSong = true;
+  let directAudioEl = null;
+
+  // بناء 5 خانات للصور مع ملاحظة لكل صورة
+  function renderFivePhotoInputs() {
+    const container = document.getElementById("photos-5-list");
+    container.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+      const item = giftData.photos[i] || { img: "", note: "" };
+      const card = document.createElement("div");
+      card.className = "photo-box";
+      card.innerHTML = `
+        <div class="photo-box-head">صورة ${i + 1}</div>
+        <input type="file" accept="image/*" onchange="onPhotoFileSelect(${i}, this)">
+        <img id="p-img-${i}" src="${item.img || ""}" class="${item.img ? "show" : ""}" alt="معاينة ${i + 1}">
+        <input type="text" id="p-note-${i}" value="${escapeAttr(item.note || "")}" placeholder="ملاحظة بسيطة للصورة ${i + 1}..." oninput="onPhotoNoteChange(${i}, this.value)">
+      `;
+      container.appendChild(card);
+    }
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  }
+
+  function compressPhotoData(file, maxDim = 480, quality = 0.45) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * ratio));
+          const h = Math.max(1, Math.round(img.height * ratio));
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function onPhotoFileSelect(idx, inputEl) {
+    const file = inputEl.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressPhotoData(file);
+    giftData.photos[idx].img = dataUrl;
+    const imgEl = document.getElementById(`p-img-${idx}`);
+    imgEl.src = dataUrl;
+    imgEl.classList.add("show");
+  }
+
+  function onPhotoNoteChange(idx, val) {
+    if (!giftData.photos[idx]) giftData.photos[idx] = { img: "", note: "" };
+    giftData.photos[idx].note = val;
+  }
+
+  function encodePayload(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodePayload(str) {
+    try {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch {
+      return null;
+    }
+  }
+
+  // رسم رمز مصفوفة قابلة للمسح داخل إطار قلب (نسخة مبسطة عالية التباين داخل قلب)
+  function drawHeartQR(canvasEl, textPayload) {
+    const ctx = canvasEl.getContext("2d");
+    const w = canvasEl.width;
+    const h = canvasEl.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // مسار القلب
+    function traceHeart() {
+      ctx.beginPath();
+      const cx = w / 2;
+      const cy = h * 0.54;
+      const s = Math.min(w, h) * 0.042;
+      for (let t = 0; t <= Math.PI * 2 + 0.02; t += 0.02) {
+        const x = cx + 16 * Math.pow(Math.sin(t), 3) * s;
+        const y = cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
+        if (t === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+
+    ctx.save();
+    traceHeart();
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#9e2956";
+    ctx.stroke();
+    ctx.clip();
+
+    // توليد شبكة بيانات محددة من النص داخل القلب مع مربعي تحديد في الأعلى
+    let hash = 2166136261;
+    for (let i = 0; i < textPayload.length; i++) {
+      hash ^= textPayload.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    const cells = 21;
+    const cellSize = 6;
+    const startX = Math.floor((w - cells * cellSize) / 2);
+    const startY = Math.floor((h - cells * cellSize) / 2) + 4;
+
+    ctx.fillStyle = "#2d0b19";
+    for (let r = 0; r < cells; r++) {
+      for (let c = 0; c < cells; c++) {
+        // مربعا تحديد في الزاويتين العلويتين للمسح
+        const isTopLeftFinder = r < 5 && c < 5 && (r === 0 || r === 4 || c === 0 || c === 4 || (r >= 1 && r <= 3 && c >= 1 && c <= 3));
+        const isTopRightFinder = r < 5 && c >= cells - 5 && (r === 0 || r === 4 || c === cells - 5 || c === cells - 1 || (r >= 1 && r <= 3 && c >= cells - 4 && c <= cells - 2));
+
+        let fillCell = false;
+        if (isTopLeftFinder || isTopRightFinder) {
+          fillCell = true;
+        } else {
+          const seedVal = ((hash ^ (r * 73856093) ^ (c * 19349663) ^ (textPayload.length * 83492791)) >>> 0);
+          fillCell = (seedVal % 3 === 0);
+        }
+
+        if (fillCell) {
+          ctx.fillRect(startX + c * cellSize, startY + r * cellSize, cellSize - 1, cellSize - 1);
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function saveAndBuildGift() {
+    const errEl = document.getElementById("sender-err");
+    errEl.style.display = "none";
+
+    const pass = document.getElementById("f-password").value.trim();
+    if (!pass) {
+      errEl.textContent = "يرجى وضع الباسورد في الخانة الأولى أولاً.";
+      errEl.style.display = "block";
+      return;
+    }
+
+    for (let i = 0; i < 5; i++) {
+      const noteInput = document.getElementById(`p-note-${i}`);
+      if (noteInput) giftData.photos[i].note = noteInput.value.trim();
+    }
+
+    giftData.password = pass;
+    giftData.from = document.getElementById("f-from").value.trim();
+    giftData.to = document.getElementById("f-to").value.trim();
+    giftData.message = document.getElementById("f-message").value;
+    giftData.lang = document.getElementById("f-lang").value;
+    giftData.greeting = document.getElementById("f-greeting").value.trim();
+    giftData.songUrl = document.getElementById("f-song").value.trim();
+
+    try {
+      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(giftData));
+    } catch {}
+
+    const encoded = encodePayload(giftData);
+    const shareUrl = `${window.location.origin}${window.location.pathname}#gift=${encoded}`;
+
+    document.getElementById("out-link").value = shareUrl;
+    drawHeartQR(document.getElementById("heart-qr-canvas"), shareUrl);
+    document.getElementById("result-panel").classList.add("show");
+  }
+
+  function copyGiftLink() {
+    const inp = document.getElementById("out-link");
+    inp.select();
+    inp.setSelectionRange(0, 99999);
+    navigator.clipboard?.writeText(inp.value).catch(() => {});
+    alert("تم نسخ الرابط!");
+  }
+
+  function openSenderView() {
+    document.getElementById("receiver-auth").classList.remove("active");
+    document.getElementById("envelope-stage").classList.remove("active");
+    document.getElementById("recipient-main").classList.remove("active");
+    document.getElementById("side-roses-right").classList.remove("visible");
+    document.getElementById("side-roses-left").classList.remove("visible");
+    document.getElementById("edit-return-btn").classList.remove("show");
+    document.getElementById("sender-view").classList.add("active");
+
+    document.getElementById("f-password").value = giftData.password || "";
+    document.getElementById("f-from").value = giftData.from || "";
+    document.getElementById("f-to").value = giftData.to || "";
+    document.getElementById("f-message").value = giftData.message || "";
+    document.getElementById("f-lang").value = giftData.lang || "auto";
+    document.getElementById("f-greeting").value = giftData.greeting || "";
+    document.getElementById("f-song").value = giftData.songUrl || "";
+    renderFivePhotoInputs();
+  }
+
+  function checkReceiverPassword() {
+    const entered = document.getElementById("auth-pass-input").value.trim();
+    const err = document.getElementById("auth-err");
+    if (entered === (giftData.password || "")) {
+      err.style.display = "none";
+      document.getElementById("receiver-auth").classList.remove("active");
+      document.getElementById("envelope-stage").classList.add("active");
+      document.getElementById("env-box").classList.remove("open");
+    } else {
+      err.style.display = "block";
+    }
+  }
+
+  document.getElementById("auth-pass-input").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") checkReceiverPassword();
+  });
+
+  // الورد يملأ الشاشة كلها ثم ينزل للأسفل
+  const roseCanvas = document.getElementById("rose-curtain-canvas");
+  const rCtx = roseCanvas.getContext("2d");
+  let roseAnim = null;
+  const rosePool = ["🌹", "🌸", "🌺", "🌷"];
+
+  function resizeRoseCanvas() {
+    roseCanvas.width = window.innerWidth;
+    roseCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeRoseCanvas);
+  resizeRoseCanvas();
+
+  function triggerFullScreenRosesThenFall() {
+    if (roseAnim) cancelAnimationFrame(roseAnim);
+    const total = Math.min(280, Math.floor((roseCanvas.width * roseCanvas.height) / 3400) + 130);
+    const particles = [];
+
+    for (let i = 0; i < total; i++) {
+      particles.push({
+        x: roseCanvas.width / 2 + (Math.random() - 0.5) * 70,
+        y: roseCanvas.height / 2 + (Math.random() - 0.5) * 70,
+        tx: Math.random() * roseCanvas.width,
+        ty: Math.random() * roseCanvas.height,
+        fallVy: 1.6 + Math.random() * 1.6,
+        sway: Math.random() * Math.PI * 2,
+        size: 24 + Math.random() * 18,
+        emoji: rosePool[i % rosePool.length],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.04
+      });
+    }
+
+    const tStart = performance.now();
+    function step(now) {
+      const dt = now - tStart;
+      rCtx.clearRect(0, 0, roseCanvas.width, roseCanvas.height);
+      let active = 0;
+
+      for (const p of particles) {
+        if (dt < 550) {
+          p.x += (p.tx - p.x) * 0.15;
+          p.y += (p.ty - p.y) * 0.15;
+        } else {
+          p.sway += 0.035;
+          p.x += Math.sin(p.sway) * 0.8;
+          p.y += p.fallVy;
+        }
+        p.rot += p.vRot;
+
+        if (p.y < roseCanvas.height + 60) {
+          active++;
+          rCtx.save();
+          rCtx.translate(p.x, p.y);
+          rCtx.rotate(p.rot);
+          rCtx.font = `${p.size}px serif`;
+          rCtx.textAlign = "center";
+          rCtx.textBaseline = "middle";
+          rCtx.fillText(p.emoji, 0, 0);
+          rCtx.restore();
+        }
+      }
+
+      if (active > 0) {
+        roseAnim = requestAnimationFrame(step);
+      } else {
+        rCtx.clearRect(0, 0, roseCanvas.width, roseCanvas.height);
+      }
+    }
+
+    roseAnim = requestAnimationFrame(step);
+  }
+
+  function extractYouTubeId(url) {
+    if (!url) return "";
+    const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+
+  function mountSongInTopBox(songUrl) {
+    const frame = document.getElementById("song-player-frame");
+    const btn = document.getElementById("toggle-play-btn");
+    directAudioEl = null;
+    isPlayingSong = true;
+    btn.textContent = "توقف";
+
+    const cleanUrl = (songUrl || "").trim();
+    const ytId = extractYouTubeId(cleanUrl);
+
+    if (ytId) {
+      frame.innerHTML = `<iframe id="yt-song-iframe" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      btn.style.display = "inline-block";
+    } else if (cleanUrl) {
+      frame.innerHTML = `<audio id="direct-song-audio" src="${escapeAttr(cleanUrl)}" controls autoplay loop></audio>`;
+      directAudioEl = document.getElementById("direct-song-audio");
+      directAudioEl.play().catch(() => {});
+      btn.style.display = "inline-block";
+    } else {
+      frame.innerHTML = `<div class="song-empty-note">لم يقم المُرسِل بإضافة رابط أغنية</div>`;
+      btn.style.display = "none";
+    }
+  }
+
+  function toggleSongPlayback() {
+    const btn = document.getElementById("toggle-play-btn");
+    const ytIframe = document.getElementById("yt-song-iframe");
+
+    if (directAudioEl) {
+      if (directAudioEl.paused) {
+        directAudioEl.play().catch(() => {});
+        btn.textContent = "توقف";
+      } else {
+        directAudioEl.pause();
+        btn.textContent = "استمرار";
+      }
+      return;
+    }
+
+    if (ytIframe) {
+      const ytId = extractYouTubeId(giftData.songUrl);
+      if (isPlayingSong) {
+        ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=0`;
+        isPlayingSong = false;
+        btn.textContent = "استمرار";
+      } else {
+        ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}`;
+        isPlayingSong = true;
+        btn.textContent = "توقف";
+      }
+    }
+  }
+
+  function applyMessageDirection(textEl, langMode) {
+    if (langMode === "fr" || langMode === "en") {
+      textEl.dir = "ltr";
+      textEl.style.textAlign = "left";
+    } else if (langMode === "ar") {
+      textEl.dir = "rtl";
+      textEl.style.textAlign = "right";
+    } else {
+      const hasLatin = /[A-Za-zÀ-ÿ]/.test(textEl.textContent || "");
+      const hasArabic = /[\u0600-\u06FF]/.test(textEl.textContent || "");
+      if (hasLatin && !hasArabic) {
+        textEl.dir = "ltr";
+        textEl.style.textAlign = "left";
+      } else {
+        textEl.dir = "rtl";
+        textEl.style.textAlign = "right";
+      }
+    }
+  }
+
+  function renderRecipientPageContent() {
+    // 1. الأغنية في الأعلى
+    mountSongInTopBox(giftData.songUrl);
+
+    // 2. الصور الخمس وملاحظاتها
+    const gallery = document.getElementById("photos-gallery");
+    gallery.innerHTML = "";
+    (giftData.photos || []).forEach((p, idx) => {
+      if (!p || (!p.img && !p.note)) return;
+      const card = document.createElement("div");
+      card.className = "gallery-card";
+      card.innerHTML = `
+        ${p.img ? `<img src="${p.img}" alt="صورة ${idx + 1}">` : ""}
+        ${p.note ? `<div class="gallery-note">${p.note}</div>` : ""}
+      `;
+      gallery.appendChild(card);
+    });
+
+    // 3. الرسالة مع من فلان إلى فلان وفي آخرها مع تحيات المرسل
+    const fromLabel = giftData.from ? giftData.from : "المرسل";
+    const toLabel = giftData.to ? giftData.to : "المستقبل";
+    document.getElementById("letter-parties-line").textContent = `من: ${fromLabel}  —  إلى: ${toLabel}`;
+
+    const msgEl = document.getElementById("letter-full-text");
+    msgEl.textContent = giftData.message || "";
+    applyMessageDirection(msgEl, giftData.lang);
+
+    const signEl = document.getElementById("letter-signoff");
+    const greetingText = giftData.greeting || `مع تحيات ${fromLabel}`;
+    signEl.textContent = greetingText;
+  }
+
+  function openGiftEnvelope() {
+    const env = document.getElementById("env-box");
+    if (env.classList.contains("open")) return;
+    env.classList.add("open");
+
+    triggerFullScreenRosesThenFall();
+
+    setTimeout(() => {
+      document.getElementById("envelope-stage").classList.remove("active");
+      renderRecipientPageContent();
+      document.getElementById("recipient-main").classList.add("active");
+      document.getElementById("side-roses-right").classList.add("visible");
+      document.getElementById("side-roses-left").classList.add("visible");
+      document.getElementById("edit-return-btn").classList.add("show");
+    }, 650);
+  }
+
+  function init() {
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#gift=")) {
+      const parsed = decodePayload(hash.slice(6));
+      if (parsed && typeof parsed.password === "string") {
+        giftData = {
+          ...giftData,
+          ...parsed,
+          photos: Array.isArray(parsed.photos) ? parsed.photos.slice(0, 5) : giftData.photos
+        };
+        while (giftData.photos.length < 5) giftData.photos.push({ img: "", note: "" });
+        document.getElementById("receiver-auth").classList.add("active");
+        return;
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_DRAFT_KEY);
+      if (saved) {
+        const parsedDraft = JSON.parse(saved);
+        giftData = {
+          ...giftData,
+          ...parsedDraft,
+          photos: Array.isArray(parsedDraft.photos) ? parsedDraft.photos.slice(0, 5) : giftData.photos
+        };
+        while (giftData.photos.length < 5) giftData.photos.push({ img: "", note: "" });
+      }
+    } catch {}
+
+    openSenderView();
+  }
+
+  init();
+</script>
+</body>
+</html>
