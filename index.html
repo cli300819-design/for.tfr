@@ -465,53 +465,32 @@
     }
   }
 
-  /* شريط الكاسيت في الأعلى (عنوان الأغنية + انطلاق / توقف فقط) */
+  /* ==================== الكاسيت (يشبه الصورة) ==================== */
   .cassette-bar {
-    background: var(--theme-surface);
-    border: 2px solid var(--theme-border);
-    border-radius: 18px;
-    padding: 12px 16px;
-    margin-bottom: 24px;
-    box-shadow: 0 10px 24px rgba(62, 18, 34, 0.12);
+    max-width: 360px;
+    margin: 0 auto 26px;
   }
 
-  .cassette-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: #ffffff;
-    border: 1.5px solid var(--theme-border);
-    border-radius: 14px;
-    padding: 10px 14px;
-  }
-
-  .cassette-reels {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .reel {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 3px solid var(--theme-accent);
+  .cassette-wrap {
     position: relative;
-    background: var(--theme-bg);
+    width: 100%;
+    container-type: inline-size;
+    filter: drop-shadow(0 12px 16px rgba(62, 18, 34, 0.28));
   }
 
-  .reel::after {
-    content: '';
-    position: absolute;
-    inset: 5px;
-    border-radius: 50%;
-    background: var(--theme-accent);
+  .cassette-svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  .reel.spinning {
-    animation: spinReel 1.6s linear infinite;
+  .cas-reel {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .cas-reel.spinning {
+    animation: spinReel 1.4s linear infinite;
   }
 
   @keyframes spinReel {
@@ -519,27 +498,58 @@
     to { transform: rotate(360deg); }
   }
 
+  /* اسم الأغنية مكتوب على ملصق الكاسيت بين الخطين */
   .cassette-song-title {
-    flex: 1;
+    position: absolute;
+    left: 9%;
+    width: 82%;
+    top: 10.6%;
+    height: 14.2%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Amiri', serif;
     font-weight: 700;
-    font-size: 14.5px;
-    color: var(--ink);
+    font-size: 15px;
+    font-size: 5.3cqw;
+    line-height: 1.1;
+    color: #3b2a22;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
   }
 
+  /* زر التشغيل / الإيقاف على الجزء السفلي من الكاسيت */
   .cassette-toggle-btn {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 10px;
+    position: absolute;
+    left: 50%;
+    top: 85.5%;
+    transform: translate(-50%, -50%);
+    min-width: 30%;
+    padding: 6px 14px;
+    padding: 2.1cqw 4.4cqw;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
     background: var(--theme-accent);
     color: #ffffff;
     font-family: 'Tajawal', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
+    font-size: 3.9cqw;
     font-weight: 700;
     cursor: pointer;
-    flex-shrink: 0;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .cassette-toggle-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  .cassette-toggle-btn:active {
+    transform: translate(-50%, -50%) scale(0.95);
   }
 
   .hidden-media-host {
@@ -956,13 +966,63 @@
   <main id="recipient-view">
     <!-- شريط الكاسيت في الأعلى (عنوان الأغنية + انطلاق / توقف فقط) -->
     <section class="cassette-bar">
-      <div class="cassette-inner">
-        <div class="cassette-reels">
-          <div class="reel" id="reel-l"></div>
-          <div class="reel" id="reel-r"></div>
-        </div>
+      <div class="cassette-wrap">
+        <svg class="cassette-svg" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="label-clip"><rect x="14" y="14" width="292" height="118" rx="7"/></clipPath>
+            <linearGradient id="body-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a4541"/>
+              <stop offset="1" stop-color="#2f2b28"/>
+            </linearGradient>
+          </defs>
+          <!-- جسم الكاسيت -->
+          <rect x="0" y="0" width="320" height="210" rx="11" fill="url(#body-grad)"/>
+          <!-- الملصق -->
+          <g clip-path="url(#label-clip)">
+            <rect x="14" y="14" width="292" height="118" fill="#fbecd5"/>
+            <rect x="14" y="78" width="292" height="54" fill="#f2a33c"/>
+            <polygon points="196,14 232,14 150,132 114,132" fill="#ffffff" opacity="0.07"/>
+          </g>
+          <rect x="14" y="14" width="292" height="118" rx="7" fill="none" stroke="#2f2b28" stroke-width="1.5"/>
+          <!-- خطا الكتابة على الملصق -->
+          <line x1="48" y1="24" x2="272" y2="24" stroke="#3b3633" stroke-width="1.3"/>
+          <line x1="48" y1="52" x2="272" y2="52" stroke="#3b3633" stroke-width="1.3"/>
+          <!-- نافذة البكرات -->
+          <rect x="68" y="62" width="184" height="50" rx="25" fill="#3b3633"/>
+          <rect x="126" y="70" width="68" height="34" rx="3" fill="#2a2523"/>
+          <rect x="128" y="72" width="22" height="30" fill="#5b2c24"/>
+          <rect x="150" y="72" width="20" height="30" fill="#f4e6d2"/>
+          <rect x="170" y="72" width="22" height="30" fill="#b7a495"/>
+          <g transform="translate(96 87)"><g id="reel-l" class="cas-reel">
+          <circle r="19.5" fill="#bdbdbd"/>
+          <circle r="15" fill="#e9e9e9"/>
+          <rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(0)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(60)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(120)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(180)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(240)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(300)"/>
+          <circle r="4.6" fill="#3b3633"/>
+        </g></g>
+          <g transform="translate(224 87)"><g id="reel-r" class="cas-reel">
+          <circle r="19.5" fill="#bdbdbd"/>
+          <circle r="15" fill="#e9e9e9"/>
+          <rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(0)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(60)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(120)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(180)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(240)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(300)"/>
+          <circle r="4.6" fill="#3b3633"/>
+        </g></g>
+          <!-- الجزء السفلي -->
+          <path d="M44 150 H276 L296 208 H24 Z" fill="#26221f" stroke="#4d4743" stroke-width="1.5"/>
+          <circle cx="58" cy="186" r="5" fill="#f3efe9"/>
+          <circle cx="90" cy="186" r="5" fill="#f3efe9"/>
+          <circle cx="230" cy="186" r="5" fill="#f3efe9"/>
+          <circle cx="262" cy="186" r="5" fill="#f3efe9"/>
+          <!-- البراغي في الزوايا -->
+          <g fill="#97918b" stroke="#2f2b28" stroke-width="0.8">
+            <circle cx="9" cy="9" r="5"/><circle cx="311" cy="9" r="5"/>
+            <circle cx="9" cy="201" r="5"/><circle cx="311" cy="201" r="5"/>
+          </g>
+          <g stroke="#2f2b28" stroke-width="1">
+            <path d="M6 9H12M9 6V12"/><path d="M308 9H314M311 6V12"/>
+            <path d="M6 201H12M9 198V204"/><path d="M308 201H314M311 198V204"/>
+          </g>
+        </svg>
         <div class="cassette-song-title" id="cassette-title">الأغنية</div>
-        <button class="cassette-toggle-btn" id="cassette-btn" onclick="toggleCassette()">انطلاق</button>
+        <button class="cassette-toggle-btn" id="cassette-btn" onclick="toggleCassette()">▶ تشغيل</button>
       </div>
     </section>
 
@@ -1665,7 +1725,7 @@
 
     if (!cleanUrl) {
       songActive = false;
-      btnEl.textContent = "انطلاق";
+      btnEl.textContent = "▶ تشغيل";
       setReelsSpinning(false);
       return;
     }
@@ -1673,7 +1733,7 @@
     if (ytId) {
       host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=${attemptAutoplay ? 1 : 0}&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
       songActive = Boolean(attemptAutoplay);
-      btnEl.textContent = songActive ? "توقف" : "انطلاق";
+      btnEl.textContent = songActive ? "⏸ إيقاف" : "▶ تشغيل";
       setReelsSpinning(songActive);
     } else {
       host.innerHTML = `<audio id="audio-hidden-el" src="${escHtmlAttr(cleanUrl)}" loop></audio>`;
@@ -1681,16 +1741,16 @@
       if (attemptAutoplay) {
         audioNode.play().then(() => {
           songActive = true;
-          btnEl.textContent = "توقف";
+          btnEl.textContent = "⏸ إيقاف";
           setReelsSpinning(true);
         }).catch(() => {
           songActive = false;
-          btnEl.textContent = "انطلاق";
+          btnEl.textContent = "▶ تشغيل";
           setReelsSpinning(false);
         });
       } else {
         songActive = false;
-        btnEl.textContent = "انطلاق";
+        btnEl.textContent = "▶ تشغيل";
         setReelsSpinning(false);
       }
     }
@@ -1710,12 +1770,12 @@
       if (audioNode.paused) {
         audioNode.play().catch(() => {});
         songActive = true;
-        btnEl.textContent = "توقف";
+        btnEl.textContent = "⏸ إيقاف";
         setReelsSpinning(true);
       } else {
         audioNode.pause();
         songActive = false;
-        btnEl.textContent = "انطلاق";
+        btnEl.textContent = "▶ تشغيل";
         setReelsSpinning(false);
       }
       return;
@@ -1727,12 +1787,12 @@
       if (songActive) {
         host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=0" allow="autoplay"></iframe>`;
         songActive = false;
-        btnEl.textContent = "انطلاق";
+        btnEl.textContent = "▶ تشغيل";
         setReelsSpinning(false);
       } else {
         host.innerHTML = `<iframe id="yt-hidden-frame" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
         songActive = true;
-        btnEl.textContent = "توقف";
+        btnEl.textContent = "⏸ إيقاف";
         setReelsSpinning(true);
       }
     }
