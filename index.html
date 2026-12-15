@@ -926,7 +926,7 @@
 
       <div class="output-box" id="output-box">
         <div style="font-weight:700;color:var(--theme-accent);font-size:15px;">تم الحفظ — رمز QR على شكل قلب والرابط</div>
-        <canvas id="heart-qr" width="230" height="220" style="margin:10px auto;display:block;"></canvas>
+        <canvas id="heart-qr" width="280" height="260" style="margin:10px auto;display:block;"></canvas>
         <div class="link-row">
           <input type="text" id="out-url" readonly>
           <button class="copy-btn" onclick="copyOutUrl()">نسخ الرابط</button>
@@ -1236,56 +1236,138 @@
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    function heartPath() {
-      ctx.beginPath();
-      const cx = w / 2;
-      const cy = h * 0.54;
-      const s = Math.min(w, h) * 0.041;
-      for (let t = 0; t <= Math.PI * 2 + 0.02; t += 0.02) {
-        const x = cx + 16 * Math.pow(Math.sin(t), 3) * s;
-        const y = cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
-        if (t === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
+    // 1) نقاط منحنى القلب ثم تحجيمه وتوسيطه داخل اللوحة
+    const raw = [];
+    for (let t = 0; t <= Math.PI * 2 + 0.01; t += 0.02) {
+      raw.push([
+        16 * Math.pow(Math.sin(t), 3),
+        -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
+      ]);
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    raw.forEach(([x, y]) => {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    });
+    const pad = 8;
+    const k = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2) / (maxY - minY));
+    const offX = (w - (maxX - minX) * k) / 2 - minX * k;
+    const offY = (h - (maxY - minY) * k) / 2 - minY * k;
+    const pts = raw.map(([x, y]) => [x * k + offX, y * k + offY]);
+
+    const heart = new Path2D();
+    pts.forEach(([x, y], i) => (i ? heart.lineTo(x, y) : heart.moveTo(x, y)));
+    heart.closePath();
+
+    // 2) خلفية القلب وإطاره
+    ctx.save();
+    ctx.shadowColor = "rgba(62, 18, 34, 0.25)";
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = "#ffffff";
+    ctx.fill(heart);
+    ctx.restore();
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = model.accentColor;
+    ctx.stroke(heart);
+
+    // 3) شبكة الوحدات: كل وحدة تُقبل فقط إذا كانت كلها داخل القلب بهامش عن الإطار
+    const cell = 7;
+    const gridW = (maxX - minX) * k;
+    const gridH = (maxY - minY) * k;
+    const cols = Math.floor(gridW / cell);
+    const rows = Math.floor(gridH / cell);
+    const gx = Math.round((w - cols * cell) / 2);
+    const gy = Math.round((h - rows * cell) / 2);
+    const margin = 5;
+
+    function fits(r, c) {
+      const x0 = gx + c * cell - margin;
+      const y0 = gy + r * cell - margin;
+      const x1 = gx + (c + 1) * cell + margin;
+      const y1 = gy + (r + 1) * cell + margin;
+      return ctx.isPointInPath(heart, x0, y0) && ctx.isPointInPath(heart, x1, y0) &&
+             ctx.isPointInPath(heart, x0, y1) && ctx.isPointInPath(heart, x1, y1);
     }
 
-    ctx.save();
-    heartPath();
-    ctx.fillStyle = "#ffffff";
-    ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = model.accentColor;
-    ctx.stroke();
-    ctx.clip();
+    const valid = [];
+    for (let r = 0; r < rows; r++) {
+      valid[r] = [];
+      for (let c = 0; c < cols; c++) valid[r][c] = fits(r, c);
+    }
 
+    function blockFits(r, c, n) {
+      if (r < 0 || c < 0 || r + n > rows || c + n > cols) return false;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!valid[r + i][c + j]) return false;
+      return true;
+    }
+
+    // 4) مواضع العيون الثلاث داخل القلب: يسار علوي، يمين علوي (مرآة)، وأسفل الوسط
+    const E = 7;
+    let eyeTL = null;
+    for (let r = 0; r < rows && !eyeTL; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (blockFits(r, c, E) && blockFits(r, cols - E - c, E)) { eyeTL = { r, c }; break; }
+      }
+    }
+    const eyes = [];
+    if (eyeTL) {
+      eyes.push(eyeTL, { r: eyeTL.r, c: cols - E - eyeTL.c });
+      const cc = Math.floor((cols - E) / 2);
+      for (let r = rows - E; r >= 0; r--) {
+        if (blockFits(r, cc, E) && r >= eyeTL.r + E + 2) { eyes.push({ r, c: cc }); break; }
+      }
+    }
+
+    function inEyeZone(r, c) {
+      return eyes.some((e) => r >= e.r - 1 && r < e.r + E + 1 && c >= e.c - 1 && c < e.c + E + 1);
+    }
+
+    // 5) بصمة الرابط لتوليد نمط ثابت لكل رابط
     let hVal = 2166136261;
     for (let i = 0; i < text.length; i++) {
       hVal ^= text.charCodeAt(i);
       hVal = Math.imul(hVal, 16777619);
     }
 
-    const cols = 21;
-    const rows = 21;
-    const cell = 6;
-    const ox = Math.floor((w - cols * cell) / 2);
-    const oy = Math.floor((h - rows * cell) / 2) + 4;
+    const ink = "#240a14";
+    function rr(x, y, wd, ht, rad) {
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + wd, y, x + wd, y + ht, rad);
+      ctx.arcTo(x + wd, y + ht, x, y + ht, rad);
+      ctx.arcTo(x, y + ht, x, y, rad);
+      ctx.arcTo(x, y, x + wd, y, rad);
+      ctx.closePath();
+    }
 
-    ctx.fillStyle = "#240a14";
+    ctx.fillStyle = ink;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const finderL = r < 5 && c < 5 && (r === 0 || r === 4 || c === 0 || c === 4 || (r >= 1 && r <= 3 && c >= 1 && c <= 3));
-        const finderR = r < 5 && c >= cols - 5 && (r === 0 || r === 4 || c === cols - 5 || c === cols - 1 || (r >= 1 && r <= 3 && c >= cols - 4 && c <= cols - 2));
-        const mix = ((hVal ^ (r * 374761393) ^ (c * 668265263) ^ (text.length * 1274126177)) >>> 0);
-        if (finderL || finderR || (mix % 3 === 0)) {
-          ctx.fillRect(ox + c * cell, oy + r * cell, cell - 1, cell - 1);
+        if (!valid[r][c] || inEyeZone(r, c)) continue;
+        const mix = ((hVal ^ Math.imul(r + 1, 374761393) ^ Math.imul(c + 1, 668265263) ^ Math.imul(text.length, 1274126177)) >>> 0);
+        if (mix % 100 < 52) {
+          rr(gx + c * cell + 0.6, gy + r * cell + 0.6, cell - 1.2, cell - 1.2, 1.6);
+          ctx.fill();
         }
       }
     }
-    ctx.restore();
+
+    // 6) رسم العيون الثلاث
+    eyes.forEach((e) => {
+      const x = gx + e.c * cell;
+      const y = gy + e.r * cell;
+      const size = E * cell;
+      ctx.fillStyle = ink;
+      rr(x, y, size, size, 5); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      rr(x + cell, y + cell, size - 2 * cell, size - 2 * cell, 3); ctx.fill();
+      ctx.fillStyle = model.accentColor;
+      rr(x + 2 * cell, y + 2 * cell, size - 4 * cell, size - 4 * cell, 2); ctx.fill();
+    });
   }
 
-  function saveGiftConfig() {
+    function saveGiftConfig() {
     const err = document.getElementById("s-err");
     err.style.display = "none";
 
